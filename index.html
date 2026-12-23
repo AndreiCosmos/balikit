@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BaliKit — главная (макет)</title>
+</head>
+<body>
+
+<!-- Полоса-подсказка: это демо-макет + ссылка на страницу экранов -->
+<div style="background:#13201C;color:#FFFFFF;font-family:'Manrope',system-ui,sans-serif">
+  <div style="max-width:1240px;margin:0 auto;padding:10px 24px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:14px">
+    <span style="opacity:.85">Демо-макет BaliKit · данные ненастоящие</span>
+    <a href="screens.html" style="color:#F2B544;font-weight:800;text-decoration:none">Смотреть ключевые экраны (телефон) →</a>
+  </div>
+</div>
+
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF;color:#13201C;font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif}
+a{color:#0B4F43;text-decoration:none}a:hover{color:#063A31}
+button{font-family:inherit;cursor:pointer}
+.hs::-webkit-scrollbar{display:none}
+.card:hover{box-shadow:0 10px 30px rgba(11,79,67,.12)}
+.navl:hover{color:#0B4F43}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column">
+
+<!-- ШАПКА -->
+<header style="position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96); border-bottom: 1px solid #E3EAE6">
+<div style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap">
+<a href="#top" style="display: flex; align-items: center; gap: 10px; color: #13201C">
+<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#0B4F43"/><circle cx="17" cy="14" r="5" fill="#F2B544"/><path d="M6 24c4-3 7-3 11 0s7 3 11 0" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+<span style="font-weight: 800; font-size: 21px; letter-spacing: -0.02em">BaliKit</span>
+</a>
+<nav aria-label="Главное меню" style="display: flex; gap: 22px; flex-wrap: wrap; flex: 1 1 auto; font-weight: 600; font-size: 15px; row-gap: 8px">
+<a class="navl" href="#guide" style="color: #13201C">{{t.guide}}</a>
+<a class="navl" href="#tours" style="color: #13201C">{{t.tours}}</a>
+<a class="navl" href="#transport" style="color: #13201C">{{t.transport}}</a>
+<a class="navl" href="#visas" style="color: #13201C">{{t.visas}}</a>
+<span style="color: #5B6B66; display: flex; align-items: center; gap: 6px">{{t.villas}} <span style="font-size: 11px; background: #EEF3EF; color: #0B4F43; padding: 2px 7px; border-radius: 99px">{{t.soon}}</span></span>
+</nav>
+<div style="display: flex; align-items: center; gap: 10px">
+<div role="group" aria-label="Язык" style="display: flex; background: #EEF3EF; border-radius: 99px; padding: 3px">
+<button onClick="{{setRu}}" style="{{ruStyle}}">RU</button>
+<button onClick="{{setEn}}" style="{{enStyle}}">EN</button>
+</div>
+<button style="height: 40px; padding: 0 12px; border: 1px solid #D5DFDA; background: #FFFFFF; border-radius: 99px; font-weight: 600; font-size: 14px; color: #13201C">USD ▾</button>
+<a href="#help" style="height: 40px; display: flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: 99px; background: #FBE9E1; color: #9E3F14; font-weight: 700; font-size: 14px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>{{t.help}}</a>
+<a href="#cart" aria-label="Корзина" style="position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #13201C">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2.4 11h11L21 8H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>
+<span style="position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; border-radius: 9px; background: #C2531F; color: #FFFFFF; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{cart}}</span>
+</a>
+<a href="#login" style="height: 40px; display: flex; align-items: center; padding: 0 18px; border-radius: 99px; background: #0B4F43; color: #FFFFFF; font-weight: 700; font-size: 14px">{{t.login}}</a>
+</div>
+</div>
+</header>
+
+<main id="top" style="flex: 1">
+
+<!-- ГЕРОЙ + ПОИСК -->
+<section style="max-width: 1240px; margin: 0 auto; padding: 24px 24px 0">
+<div style="position: relative; overflow: hidden; border-radius: 28px; background: #0B4F43; color: #FFFFFF; padding: 64px 56px 48px; min-height: 420px; box-sizing: border-box">
+<svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<circle cx="1010" cy="130" r="74" fill="#F2B544"/>
+<path d="M640 460 L820 250 L900 320 L1010 190 L1200 400 L1200 460 Z" fill="#0F5E50"/>
+<path d="M0 380 C200 340 380 420 600 380 S1000 330 1200 380 L1200 460 L0 460 Z" fill="#127061"/>
+<path d="M0 420 C220 395 420 450 640 420 S1010 390 1200 425" stroke="#5FB3A1" stroke-width="3" fill="none"/>
+</svg>
+<div style="position: relative; max-width: 720px; display: flex; flex-direction: column; gap: 18px">
+<span style="font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #BFE3D9">{{t.kicker}}</span>
+<h1 style="margin: 0; font-size: 56px; line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; text-wrap: balance">{{t.heroTitle}}</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #D9EEE8; max-width: 600px">{{t.heroSub}}</p>
+</div>
+
+<div style="position: relative; margin-top: 32px; background: #FFFFFF; border-radius: 20px; padding: 10px; max-width: 900px; box-shadow: 0 20px 50px rgba(0,0,0,.18)">
+<div role="tablist" aria-label="Что ищем" style="display: flex; gap: 4px; padding: 4px 4px 10px; flex-wrap: wrap">
+<sc-for list="{{tabs}}" as="tb" hint-placeholder-count="4">
+<button role="tab" onClick="{{tb.pick}}" style="{{tb.style}}">{{tb.label}}</button>
+</sc-for>
+</div>
+<form style="display: flex; gap: 8px; flex-wrap: wrap" onSubmit="{{noop}}">
+<label style="flex: 3 1 320px; display: flex; align-items: center; gap: 10px; background: #F4F7F5; border-radius: 14px; padding: 0 16px; min-height: 56px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B6B66" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+<input type="text" aria-label="Поиск" placeholder="{{placeholder}}" style="flex: 1; border: 0; background: transparent; font: inherit; font-size: 16px; color: #13201C; outline: none; min-width: 0">
+</label>
+<label style="flex: 1 1 160px; display: flex; flex-direction: column; justify-content: center; background: #F4F7F5; border-radius: 14px; padding: 0 16px; min-height: 56px">
+<span style="font-size: 12px; color: #5B6B66; font-weight: 600">{{t.date}}</span>
+<input type="text" value="12–19 янв" style="border: 0; background: transparent; font: inherit; font-size: 15px; font-weight: 600; color: #13201C; outline: none; padding: 0; min-width: 0">
+</label>
+<button type="button" style="flex: 0 0 auto; min-height: 56px; padding: 0 30px; border: 0; border-radius: 14px; background: #C2531F; color: #FFFFFF; font-size: 16px; font-weight: 800">{{t.find}}</button>
+</form>
+</div>
+
+<div style="position: relative; display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; align-items: center">
+<span style="font-size: 14px; color: #BFE3D9; font-weight: 600">{{t.popular}}</span>
+<a href="#transport" style="padding: 8px 14px; border-radius: 99px; background: rgba(255,255,255,.14); color: #FFFFFF; font-size: 14px; font-weight: 600">Трансфер из аэропорта</a>
+<a href="#transport" style="padding: 8px 14px; border-radius: 99px; background: rgba(255,255,255,.14); color: #FFFFFF; font-size: 14px; font-weight: 600">Байк на неделю</a>
+<a href="#visas" style="padding: 8px 14px; border-radius: 99px; background: rgba(255,255,255,.14); color: #FFFFFF; font-size: 14px; font-weight: 600">Продление визы</a>
+<a href="#tours" style="padding: 8px 14px; border-radius: 99px; background: rgba(255,255,255,.14); color: #FFFFFF; font-size: 14px; font-weight: 600">Восход на Батуре</a>
+<a href="#transport" style="padding: 8px 14px; border-radius: 99px; background: rgba(255,255,255,.14); color: #FFFFFF; font-size: 14px; font-weight: 600">Fast boat на Нуса-Пениду</a>
+</div>
+</div>
+</section>
+
+<!-- ТРИ НАПРАВЛЕНИЯ -->
+<section style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 0">
+<h2 style="margin: 0 0 6px; font-size: 34px; font-weight: 800; letter-spacing: -0.02em">{{t.s1}}</h2>
+<p style="margin: 0 0 28px; color: #5B6B66; font-size: 17px">{{t.s1sub}}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 20px">
+<a class="card" href="#tours" style="display: flex; flex-direction: column; gap: 14px; padding: 28px; border-radius: 22px; background: #EEF3EF; color: #13201C">
+<span style="width: 52px; height: 52px; border-radius: 16px; background: #0B4F43; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span>
+<span style="font-size: 22px; font-weight: 800">{{t.tours}}</span>
+<span style="color: #45544F; line-height: 1.5">Вулканы, водопады, храмы, сёрфинг, дайвинг, кулинарные классы. Дата, время и число участников — сразу в карточке.</span>
+<span style="font-weight: 700; color: #0B4F43">Смотреть экскурсии →</span>
+</a>
+<a class="card" href="#transport" style="display: flex; flex-direction: column; gap: 14px; padding: 28px; border-radius: 22px; background: #EEF3EF; color: #13201C">
+<span style="width: 52px; height: 52px; border-radius: 16px; background: #0B4F43; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h6l3-7h3M9 10h4"/></svg></span>
+<span style="font-size: 22px; font-weight: 800">{{t.transport}}</span>
+<span style="color: #45544F; line-height: 1.5">Аренда байка и авто, машина с водителем, трансферы из аэропорта и fast boat на острова. Требования к правам видно до оплаты.</span>
+<span style="font-weight: 700; color: #0B4F43">Выбрать транспорт →</span>
+</a>
+<a class="card" href="#visas" style="display: flex; flex-direction: column; gap: 14px; padding: 28px; border-radius: 22px; background: #EEF3EF; color: #13201C">
+<span style="width: 52px; height: 52px; border-radius: 16px; background: #0B4F43; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span>
+<span style="font-size: 22px; font-weight: 800">{{t.visas}}</span>
+<span style="color: #45544F; line-height: 1.5">Продление визы по прилёту, KITAS, помощь с правами. Документы — в защищённой форме, срок визы — в личном кабинете.</span>
+<span style="font-weight: 700; color: #0B4F43">Оформить визу →</span>
+</a>
+</div>
+</section>
+
+<!-- РАЙОНЫ НА КАРТЕ -->
+<section id="guide" style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 0">
+<h2 style="margin: 0 0 6px; font-size: 34px; font-weight: 800; letter-spacing: -0.02em">{{t.s2}}</h2>
+<p style="margin: 0 0 28px; color: #5B6B66; font-size: 17px">{{t.s2sub}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{districts}}" as="d" hint-placeholder-count="6">
+<button onClick="{{d.pick}}" style="{{d.style}}">
+<span style="display: flex; flex-direction: column; gap: 2px; text-align: left">
+<span style="font-size: 17px; font-weight: 800">{{d.name}}</span>
+<span style="font-size: 14px; color: #5B6B66">{{d.desc}}</span>
+</span>
+<span style="font-weight: 800; font-size: 18px; color: #0B4F43">→</span>
+</button>
+</sc-for>
+</div>
+<div style="flex: 999 1 520px; min-width: 0; border-radius: 22px; background: #DCEEF0; position: relative; overflow: hidden; min-height: 420px">
+<svg viewBox="0 0 640 420" role="img" aria-label="Схематичная карта Бали с районами" style="width: 100%; height: 100%; display: block">
+<path d="M40 170 C90 120 180 100 260 95 C340 90 430 72 510 98 C560 115 590 160 562 196 C536 228 482 232 440 252 C410 266 392 296 356 304 C330 310 312 292 300 274 C280 246 238 240 196 230 C142 216 82 206 52 192 Z" fill="#F3EFE3" stroke="#B9C9C4" stroke-width="2"/>
+<path d="M300 300 C320 318 350 318 352 336 C354 356 322 366 300 356 C280 346 282 316 300 300 Z" fill="#F3EFE3" stroke="#B9C9C4" stroke-width="2"/>
+<ellipse cx="490" cy="318" rx="34" ry="20" fill="#F3EFE3" stroke="#B9C9C4" stroke-width="2"/>
+<path d="M300 150 L330 112 L352 140 L382 104 L414 150 Z" fill="#D9D2BF"/>
+<text x="356" y="170" font-size="13" fill="#6F7E79" font-family="Manrope, sans-serif" text-anchor="middle">вулканы</text>
+<sc-for list="{{districts}}" as="d" hint-placeholder-count="6">
+<g>
+<circle dc-cx="{{d.x}}" dc-cy="{{d.y}}" dc-r="{{d.r}}" fill="{{d.fill}}" stroke="#FFFFFF" stroke-width="3"/>
+<text dc-x="{{d.lx}}" dc-y="{{d.ly}}" font-size="14" font-weight="700" fill="#13201C" font-family="Manrope, sans-serif">{{d.name}}</text>
+</g>
+</sc-for>
+</svg>
+<div style="position: absolute; left: 20px; top: 20px; max-width: 340px; background: #FFFFFF; border-radius: 16px; padding: 16px 18px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; box-shadow: 0 8px 24px rgba(0,0,0,.08)">
+<div style="flex: 1 1 240px">
+<div style="font-weight: 800; font-size: 17px">{{sel.name}}</div>
+<div style="font-size: 14px; color: #5B6B66">{{sel.more}}</div>
+</div>
+<a href="#guide" style="padding: 10px 16px; border-radius: 99px; background: #0B4F43; color: #FFFFFF; font-weight: 700; font-size: 14px">Открыть район</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ЭКСКУРСИИ -->
+<section id="tours" style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 0">
+<div style="display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 28px">
+<div>
+<h2 style="margin: 0 0 6px; font-size: 34px; font-weight: 800; letter-spacing: -0.02em">{{t.s3}}</h2>
+<p style="margin: 0; color: #5B6B66; font-size: 17px">{{t.s3sub}}</p>
+</div>
+<a href="#tours" style="font-weight: 700">Все экскурсии →</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px">
+<article class="card" style="border-radius: 20px; border: 1px solid #E3EAE6; overflow: hidden; display: flex; flex-direction: column">
+<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; background: #D7E4DF; display: flex; align-items: center; justify-content: center; color: #45544F; font-size: 14px; font-weight: 600">Фото: вулкан Батур</div>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+<div style="display: flex; gap: 8px; font-size: 13px; color: #5B6B66; font-weight: 600"><span>Кинтамани</span><span>·</span><span>8 ч</span><span>·</span><span>RU, EN</span></div>
+<h3 style="margin: 0; font-size: 17px; line-height: 1.3; font-weight: 800">Восход на вулкане Батур с завтраком</h3>
+<div style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #0B4F43; font-weight: 700"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>Лицензия проверена</div>
+<div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 6px">
+<div><span style="font-size: 13px; color: #5B6B66">от </span><span style="font-size: 19px; font-weight: 800">$XX</span></div>
+<button onClick="{{addCart}}" style="height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: #0B4F43; color: #FFFFFF; font-weight: 700; font-size: 14px">В корзину</button>
+</div>
+</div>
+</article>
+<article class="card" style="border-radius: 20px; border: 1px solid #E3EAE6; overflow: hidden; display: flex; flex-direction: column">
+<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; background: #D7E4DF; display: flex; align-items: center; justify-content: center; color: #45544F; font-size: 14px; font-weight: 600">Фото: Нуса-Пенида</div>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+<div style="display: flex; gap: 8px; font-size: 13px; color: #5B6B66; font-weight: 600"><span>Нуса-Пенида</span><span>·</span><span>10 ч</span><span>·</span><span>EN</span></div>
+<h3 style="margin: 0; font-size: 17px; line-height: 1.3; font-weight: 800">Западная Нуса-Пенида: пляжи и смотровые, fast boat включён</h3>
+<div style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #0B4F43; font-weight: 700"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>Лицензия проверена</div>
+<div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 6px">
+<div><span style="font-size: 13px; color: #5B6B66">от </span><span style="font-size: 19px; font-weight: 800">$XX</span></div>
+<button onClick="{{addCart}}" style="height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: #0B4F43; color: #FFFFFF; font-weight: 700; font-size: 14px">В корзину</button>
+</div>
+</div>
+</article>
+<article class="card" style="border-radius: 20px; border: 1px solid #E3EAE6; overflow: hidden; display: flex; flex-direction: column">
+<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; background: #D7E4DF; display: flex; align-items: center; justify-content: center; color: #45544F; font-size: 14px; font-weight: 600">Фото: рисовые террасы</div>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+<div style="display: flex; gap: 8px; font-size: 13px; color: #5B6B66; font-weight: 600"><span>Убуд</span><span>·</span><span>9 ч</span><span>·</span><span>RU, EN</span></div>
+<h3 style="margin: 0; font-size: 17px; line-height: 1.3; font-weight: 800">Убуд за день: террасы, водопад и храм с гидом</h3>
+<div style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #0B4F43; font-weight: 700"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>Лицензия проверена</div>
+<div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 6px">
+<div><span style="font-size: 13px; color: #5B6B66">от </span><span style="font-size: 19px; font-weight: 800">$XX</span></div>
+<button onClick="{{addCart}}" style="height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: #0B4F43; color: #FFFFFF; font-weight: 700; font-size: 14px">В корзину</button>
+</div>
+</div>
+</article>
+<article class="card" style="border-radius: 20px; border: 1px solid #E3EAE6; overflow: hidden; display: flex; flex-direction: column">
+<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; background: #D7E4DF; display: flex; align-items: center; justify-content: center; color: #45544F; font-size: 14px; font-weight: 600">Фото: урок сёрфинга</div>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+<div style="display: flex; gap: 8px; font-size: 13px; color: #5B6B66; font-weight: 600"><span>Чангу</span><span>·</span><span>2 ч</span><span>·</span><span>RU, EN</span></div>
+<h3 style="margin: 0; font-size: 17px; line-height: 1.3; font-weight: 800">Первый урок сёрфинга с инструктором и доской</h3>
+<div style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #0B4F43; font-weight: 700"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>Лицензия проверена</div>
+<div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 6px">
+<div><span style="font-size: 13px; color: #5B6B66">от </span><span style="font-size: 19px; font-weight: 800">$XX</span></div>
+<button onClick="{{addCart}}" style="height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: #0B4F43; color: #FFFFFF; font-weight: 700; font-size: 14px">В корзину</button>
+</div>
+</div>
+</article>
+</div>
+</section>
+
+<!-- ВИЗЫ И ДОКУМЕНТЫ -->
+<section id="visas" style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 0">
+<div style="border-radius: 28px; background: #13201C; color: #FFFFFF; padding: 48px; display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 34px; font-weight: 800; letter-spacing: -0.02em">{{t.s5}}</h2>
+<p style="margin: 0; color: #C9D6D1; font-size: 17px; line-height: 1.5">Сначала бесплатная инструкция, потом услуга визового агента, если нужна помощь. Документы загружаются в защищённую форму, статус и срок визы видны в кабинете.</p>
+<div style="display: flex; flex-direction: column; gap: 2px; margin-top: 8px">
+<a href="#visas" style="display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid #2C3B36; color: #FFFFFF; font-weight: 700; font-size: 17px"><span>Продление визы по прилёту</span><span style="color: #8FD3C1">→</span></a>
+<a href="#visas" style="display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid #2C3B36; color: #FFFFFF; font-weight: 700; font-size: 17px"><span>KITAS — визы для долгого пребывания</span><span style="color: #8FD3C1">→</span></a>
+<a href="#visas" style="display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid #2C3B36; color: #FFFFFF; font-weight: 700; font-size: 17px"><span>Помощь с правами на байк</span><span style="color: #8FD3C1">→</span></a>
+<a href="#visas" style="display: flex; justify-content: space-between; align-items: center; padding: 16px 0; color: #FFFFFF; font-weight: 700; font-size: 17px"><span>Инструкции: Love Bali и All Indonesia</span><span style="color: #8FD3C1">→</span></a>
+</div>
+</div>
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 16px">
+<div style="background: #FFFFFF; color: #13201C; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 800; font-size: 16px">Моя поездка</span><span style="font-size: 12px; color: #5B6B66; border: 1px dashed #A9B7B2; border-radius: 6px; padding: 2px 6px">пример кабинета</span></div>
+<div style="display: flex; gap: 14px; align-items: center; padding: 14px; border-radius: 14px; background: #FBE9E1">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#9E3F14" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+<div><div style="font-weight: 800">Виза действует до 14 февраля</div><div style="font-size: 14px; color: #6B3416">Продление можно заказать за 7 дней до срока</div></div>
+</div>
+<div style="display: flex; gap: 14px; align-items: center; padding: 14px; border-radius: 14px; background: #EEF3EF">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B4F43" stroke-width="2" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h6l3-7h3"/></svg>
+<div><div style="font-weight: 800">Вернуть байк 19 января до 12:00</div><div style="font-size: 14px; color: #45544F">Прокат в Чангу, ваучер в заказе</div></div>
+</div>
+</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<span style="padding: 8px 12px; border-radius: 99px; border: 1px solid #3A4A44; font-size: 14px; color: #C9D6D1">1. Инструкция</span>
+<span style="padding: 8px 12px; border-radius: 99px; border: 1px solid #3A4A44; font-size: 14px; color: #C9D6D1">2. Заказ агенту</span>
+<span style="padding: 8px 12px; border-radius: 99px; border: 1px solid #3A4A44; font-size: 14px; color: #C9D6D1">3. Документы</span>
+<span style="padding: 8px 12px; border-radius: 99px; border: 1px solid #3A4A44; font-size: 14px; color: #C9D6D1">4. Статус в кабинете</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ТРАНСПОРТ -->
+<section id="transport" style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 0">
+<h2 style="margin: 0 0 6px; font-size: 34px; font-weight: 800; letter-spacing: -0.02em">{{t.s6}}</h2>
+<p style="margin: 0 0 28px; color: #5B6B66; font-size: 17px">{{t.s6sub}}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 16px">
+<a class="card" href="#transport" style="display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 20px; border: 1px solid #E3EAE6; color: #13201C">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0B4F43" stroke-width="1.8" aria-hidden="true"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M5.5 17H12l2.5-6H18l.5 6M8 11h4"/></svg>
+<span style="font-weight: 800; font-size: 18px">Аренда байка</span>
+<span style="font-size: 14px; color: #5B6B66; line-height: 1.45">Сутки или неделя, шлем, доставка к вилле. Требования к правам — в карточке.</span>
+</a>
+<a class="card" href="#transport" style="display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 20px; border: 1px solid #E3EAE6; color: #13201C">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0B4F43" stroke-width="1.8" aria-hidden="true"><path d="M4 16v-4l2-5h12l2 5v4z"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/><path d="M4 12h16"/></svg>
+<span style="font-weight: 800; font-size: 18px">Авто с водителем</span>
+<span style="font-size: 14px; color: #5B6B66; line-height: 1.45">По часам или по маршруту на весь день, водитель говорит по-английски.</span>
+</a>
+<a class="card" href="#transport" style="display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 20px; border: 1px solid #E3EAE6; color: #13201C">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0B4F43" stroke-width="1.8" aria-hidden="true"><path d="M2 16h20M5 16l3-9 4 4 6-3 1 8"/></svg>
+<span style="font-weight: 800; font-size: 18px">Трансфер из аэропорта</span>
+<span style="font-size: 14px; color: #5B6B66; line-height: 1.45">Встреча с табличкой по номеру рейса, багаж и детское кресло — в заказе.</span>
+</a>
+<a class="card" href="#transport" style="display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 20px; border: 1px solid #E3EAE6; color: #13201C">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0B4F43" stroke-width="1.8" aria-hidden="true"><path d="M3 15h16l-3 4H6zM7 15V8h7l3 7M10 8V5"/></svg>
+<span style="font-weight: 800; font-size: 18px">Fast boat на острова</span>
+<span style="font-size: 14px; color: #5B6B66; line-height: 1.45">Нуса-Пенида, Гили, Ломбок: рейсы по дате и времени, свободные места.</span>
+</a>
+</div>
+</section>
+
+<!-- ПУТЕВОДИТЕЛЬ -->
+<section style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 0">
+<div style="display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 28px">
+<div>
+<h2 style="margin: 0 0 6px; font-size: 34px; font-weight: 800; letter-spacing: -0.02em">{{t.s4}}</h2>
+<p style="margin: 0; color: #5B6B66; font-size: 17px">{{t.s4sub}}</p>
+</div>
+<a href="#guide" style="font-weight: 700">Весь путеводитель →</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap: 20px">
+<a class="card" href="#guide" style="border-radius: 20px; overflow: hidden; background: #EEF3EF; color: #13201C; display: flex; flex-direction: column">
+<div data-picture-slot style="width: 100%; aspect-ratio: 16 / 10; background: #CFE0DA; display: flex; align-items: center; justify-content: center; color: #45544F; font-size: 14px; font-weight: 600">Фото: пляж на Буките</div>
+<div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 700; color: #0B4F43">Подборка · пляжи</span><span style="font-size: 18px; font-weight: 800; line-height: 1.3">Лучшие пляжи Букита: где купаться, а где только смотреть</span></div>
+</a>
+<a class="card" href="#guide" style="border-radius: 20px; overflow: hidden; background: #EEF3EF; color: #13201C; display: flex; flex-direction: column">
+<div data-picture-slot style="width: 100%; aspect-ratio: 16 / 10; background: #CFE0DA; display: flex; align-items: center; justify-content: center; color: #45544F; font-size: 14px; font-weight: 600">Фото: водопад</div>
+<div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 700; color: #0B4F43">Маршрут · 1 день</span><span style="font-size: 18px; font-weight: 800; line-height: 1.3">Водопады севера за один день и как к ним добраться</span></div>
+</a>
+<a class="card" href="#guide" style="border-radius: 20px; overflow: hidden; background: #EEF3EF; color: #13201C; display: flex; flex-direction: column">
+<div data-picture-slot style="width: 100%; aspect-ratio: 16 / 10; background: #CFE0DA; display: flex; align-items: center; justify-content: center; color: #45544F; font-size: 14px; font-weight: 600">Фото: храм</div>
+<div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 700; color: #0B4F43">Гид · храмы</span><span style="font-size: 18px; font-weight: 800; line-height: 1.3">Храмы Бали: часы, саронг и правила посещения</span></div>
+</a>
+<a class="card" href="#guide" style="border-radius: 20px; overflow: hidden; background: #EEF3EF; color: #13201C; display: flex; flex-direction: column">
+<div data-picture-slot style="width: 100%; aspect-ratio: 16 / 10; background: #CFE0DA; display: flex; align-items: center; justify-content: center; color: #45544F; font-size: 14px; font-weight: 600">Фото: закат</div>
+<div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 700; color: #0B4F43">Подборка · вечер</span><span style="font-size: 18px; font-weight: 800; line-height: 1.3">Где смотреть закат: 10 мест на западном побережье</span></div>
+</a>
+</div>
+</section>
+
+<!-- ПОЧЕМУ УДОБНО -->
+<section style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 0">
+<h2 style="margin: 0 0 28px; font-size: 34px; font-weight: 800; letter-spacing: -0.02em">{{t.s7}}</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#C2531F" stroke-width="2" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span style="font-weight: 800; font-size: 18px">Проверенные продавцы</span><span style="color: #5B6B66; line-height: 1.5">Публикуем только тех, у кого есть NIB и лицензия. Бейдж «Лицензия проверена» в каждой карточке.</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#C2531F" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span style="font-weight: 800; font-size: 18px">Одна оплата за всё</span><span style="color: #5B6B66; line-height: 1.5">Экскурсия, байк и виза от разных продавцов — в одной корзине. Цена в вашей валюте и в рупиях.</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#C2531F" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span style="font-weight: 800; font-size: 18px">Деньги продавцу — после услуги</span><span style="color: #5B6B66; line-height: 1.5">Площадка держит оплату, пока услуга не оказана. При отмене возврат по правилам карточки.</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#C2531F" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><span style="font-weight: 800; font-size: 18px">Чат с автопереводом</span><span style="color: #5B6B66; line-height: 1.5">Пишете продавцу по-русски или по-английски, он читает на индонезийском.</span></div>
+</div>
+</section>
+
+<!-- ПРОДАВЦАМ -->
+<section style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 72px">
+<div style="border-radius: 28px; background: #F2B544; padding: 40px 48px; display: flex; gap: 28px; align-items: center; justify-content: space-between; flex-wrap: wrap">
+<div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 14px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #5A3D05">{{t.sell}}</span>
+<span style="font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; color: #13201C">Подключите экскурсии, прокат или визы за один день</span>
+<span style="font-size: 17px; color: #3B2A06; line-height: 1.5">Пришлите Telegram-боту ссылку на Instagram или сайт — карточки на английском и русском соберутся сами. Вы только проверяете и подтверждаете.</span>
+</div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<a href="#sell" style="height: 52px; display: flex; align-items: center; padding: 0 24px; border-radius: 14px; background: #13201C; color: #FFFFFF; font-weight: 800">Стать продавцом</a>
+<a href="#sell" style="height: 52px; display: flex; align-items: center; padding: 0 24px; border-radius: 14px; border: 2px solid #13201C; color: #13201C; font-weight: 800">Как это работает</a>
+</div>
+</div>
+</section>
+</main>
+
+<!-- ФУТЕР -->
+<footer style="background: #0B2E27; color: #C9D6D1">
+<div style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-weight: 800; font-size: 20px; color: #FFFFFF">BaliKit</span>
+<span style="font-size: 14px; line-height: 1.5">Путеводитель и услуги для туристов на Бали. Название — рабочее.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<span style="font-weight: 800; color: #FFFFFF">Туристам</span>
+<a href="#guide" style="color: #C9D6D1">Путеводитель</a><a href="#tours" style="color: #C9D6D1">Экскурсии</a><a href="#transport" style="color: #C9D6D1">Транспорт</a><a href="#visas" style="color: #C9D6D1">Визы и документы</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<span style="font-weight: 800; color: #FFFFFF">Продавцам</span>
+<a href="#sell" style="color: #C9D6D1">Стать продавцом</a><a href="#sell" style="color: #C9D6D1">Telegram-бот</a><a href="#sell" style="color: #C9D6D1">Комиссии и выплаты</a><a href="#sell" style="color: #C9D6D1">Для ИИ-агентов (MCP)</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<span style="font-weight: 800; color: #FFFFFF">Помощь</span>
+<a href="#help" style="color: #F7B49A">Экстренная помощь</a><a href="#help" style="color: #C9D6D1">Вопросы и ответы</a><a href="#help" style="color: #C9D6D1">Поддержка в WhatsApp и Telegram</a><a href="#help" style="color: #C9D6D1">Правила возврата</a>
+</div>
+</div>
+<div style="max-width: 1240px; margin: 0 auto; padding: 18px 24px 28px; border-top: 1px solid #1E4A40; display: flex; gap: 16px; justify-content: space-between; flex-wrap: wrap; font-size: 13px">
+<span>Оферта · Политика конфиденциальности</span>
+<span>English · Русский · Bahasa Indonesia (для продавцов)</span>
+</div>
+</footer>
+
+<a href="#help" aria-label="Нужна помощь" style="position: fixed; right: 24px; bottom: 24px; z-index: 30; height: 52px; display: flex; align-items: center; gap: 8px; padding: 0 20px; border-radius: 99px; background: #B8441A; color: #FFFFFF; font-weight: 800; box-shadow: 0 10px 30px rgba(184,68,26,.35)">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m5.6 5.6 3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/></svg>{{t.sos}}</a>
+</div>
+</x-dc>
+
+<script type="text/dc-logic">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { lang: 'ru', tab: 'all', district: 'ubud', cart: 2 };
+  }
+  renderVals() {
+    var s = this.state;
+    var T = {
+      ru: { guide: 'Путеводитель', tours: 'Экскурсии', transport: 'Транспорт', visas: 'Визы и документы', villas: 'Виллы', soon: 'скоро', help: 'Помощь', login: 'Войти', kicker: 'Путеводитель и услуги для туристов', heroTitle: 'Весь Бали в одном месте', heroSub: 'Места и маршруты, экскурсии, байки и трансферы, продление визы — у проверенных местных продавцов и с одной оплатой.', all: 'Всё', date: 'Даты поездки', find: 'Найти', popular: 'Часто ищут:', s1: 'Чем заняться на Бали', s1sub: 'Три направления, всё бронируется и оплачивается онлайн', s2: 'Районы на карте', s2sub: 'Выберите район: места и услуги рядом', s3: 'Экскурсии, которые выбирают', s3sub: 'Цены и фото в макете — примерные', s4: 'Путеводитель: подборки', s4sub: 'Бесплатные статьи на русском и английском, с картой и услугами рядом', s5: 'Визы и документы', s6: 'Транспорт', s6sub: 'Байк, машина, трансфер или лодка — с доставкой и понятными правилами', s7: 'Почему здесь удобно', sell: 'Для местных продавцов', sos: 'Нужна помощь', ph: { all: 'Куда поехать или что найти? Например, «восход на Батуре»', tours: 'Экскурсия, активность или место', transport: 'Байк, авто, трансфер или fast boat', visas: 'Продление визы, KITAS, права' } },
+      en: { guide: 'Travel guide', tours: 'Tours', transport: 'Transport', visas: 'Visas & documents', villas: 'Villas', soon: 'soon', help: 'Help', login: 'Sign in', kicker: 'Guide and services for travellers', heroTitle: 'All of Bali in one place', heroSub: 'Places and routes, tours, bikes and transfers, visa extensions — from verified local sellers, paid in one checkout.', all: 'All', date: 'Trip dates', find: 'Search', popular: 'Popular:', s1: 'Things to do in Bali', s1sub: 'Three categories, all bookable and payable online', s2: 'Areas on the map', s2sub: 'Pick an area to see places and services nearby', s3: 'Tours travellers choose', s3sub: 'Prices and photos in this mockup are examples', s4: 'Travel guide: collections', s4sub: 'Free articles in English and Russian, with maps and nearby services', s5: 'Visas & documents', s6: 'Transport', s6sub: 'Bike, car, transfer or boat — with delivery and clear rules', s7: 'Why it is easy here', sell: 'For local sellers', sos: 'Need help', ph: { all: 'Where to go or what to find? E.g. "Batur sunrise"', tours: 'Tour, activity or place', transport: 'Bike, car, transfer or fast boat', visas: 'Visa extension, KITAS, licence' } }
+    };
+    var t = T[s.lang];
+    var self = this;
+    var on = 'height: 34px; min-width: 44px; padding: 0 12px; border: 0; border-radius: 99px; background: #0B4F43; color: #FFFFFF; font-weight: 800; font-size: 13px';
+    var off = 'height: 34px; min-width: 44px; padding: 0 12px; border: 0; border-radius: 99px; background: transparent; color: #45544F; font-weight: 700; font-size: 13px';
+    var tabs = [['all', t.all], ['tours', t.tours], ['transport', t.transport], ['visas', t.visas]].map(function (p) {
+      var act = s.tab === p[0];
+      return { label: p[1], pick: function () { self.setState({ tab: p[0] }); }, style: 'height: 40px; padding: 0 16px; border: 0; border-radius: 10px; font-size: 15px; font-weight: 700; ' + (act ? 'background: #0B4F43; color: #FFFFFF' : 'background: transparent; color: #45544F') };
+    });
+    var D = [
+      { id: 'canggu', name: 'Чангу', desc: 'Сёрфинг, кафе, долгое проживание', more: 'Пляжи для сёрфинга, рисовые поля, коворкинги. Прокат байков с доставкой.', x: 282, y: 250, lx: 200, ly: 254 },
+      { id: 'seminyak', name: 'Семиньяк', desc: 'Пляжные клубы, рестораны, шопинг', more: 'Закаты на пляже, рестораны и магазины. 30–40 минут до аэропорта.', x: 312, y: 272, lx: 214, ly: 296 },
+      { id: 'uluwatu', name: 'Улувату', desc: 'Скалы, пляжи Букита, храм на утёсе', more: 'Пляжи под скалами, храм Улувату и танец кечак на закате.', x: 318, y: 342, lx: 336, ly: 362 },
+      { id: 'ubud', name: 'Убуд', desc: 'Террасы, храмы, йога, джунгли', more: 'Рисовые террасы, водопады, храмы и ретриты. Хорошая база для поездок к вулканам.', x: 360, y: 198, lx: 376, ly: 203 },
+      { id: 'sanur', name: 'Санур', desc: 'Спокойное море, семьи, лодки на острова', more: 'Тихий пляж и набережная. Отсюда уходят fast boat на Нуса-Пениду.', x: 372, y: 262, lx: 388, ly: 267 },
+      { id: 'penida', name: 'Нуса-Пенида', desc: 'Смотровые, снорклинг, однодневные туры', more: 'Остров в 40 минутах на лодке: смотровые площадки, манты, белые пляжи.', x: 490, y: 318, lx: 462, ly: 356 }
+    ];
+    var sel = D[0];
+    var districts = D.map(function (d) {
+      var act = s.district === d.id;
+      if (act) sel = d;
+      return Object.assign({}, d, {
+        r: act ? 13 : 8,
+        fill: act ? '#C2531F' : '#0B4F43',
+        pick: function () { self.setState({ district: d.id }); },
+        style: 'display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 10px 18px; border-radius: 16px; font: inherit; color: #13201C; text-align: left; ' + (act ? 'background: #FFFFFF; border: 2px solid #0B4F43; box-shadow: 0 6px 18px rgba(11,79,67,.12)' : 'background: #F4F7F5; border: 2px solid transparent')
+      });
+    });
+    return {
+      t: t,
+      tabs: tabs,
+      placeholder: t.ph[s.tab],
+      districts: districts,
+      sel: sel,
+      cart: s.cart,
+      ruStyle: s.lang === 'ru' ? on : off,
+      enStyle: s.lang === 'en' ? on : off,
+      setRu: function () { self.setState({ lang: 'ru' }); },
+      setEn: function () { self.setState({ lang: 'en' }); },
+      addCart: function () { self.setState({ cart: self.state.cart + 1 }); },
+      noop: function (e) { if (e && e.preventDefault) e.preventDefault(); }
+    };
+  }
+}
+</script>
+<script src="dc.js"></script>
+</body>
+</html>

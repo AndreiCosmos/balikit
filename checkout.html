@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BaliKit — корзина и оформление (макет)</title>
+<style>body{margin:0;background:#EEF3EF;display:flex;justify-content:center;align-items:flex-start}</style>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;color:#13201C}
+a{color:#0B4F43;text-decoration:none}a:hover{color:#063A31}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+.hs{scrollbar-width:none}.hs::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #FFFFFF; display: flex; flex-direction: column">
+
+<header style="flex: 0 0 auto; padding: 8px 8px 10px; border-bottom: 1px solid #E3EAE6; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 4px">
+<sc-if value="{{isCart}}" hint-placeholder-val="{{ true }}"><a href="tour.html" aria-label="Назад" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #13201C"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a></sc-if>
+<sc-if value="{{isCheckout}}" hint-placeholder-val="{{ false }}"><button onClick="{{goCart}}" aria-label="Назад к корзине" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#13201C" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></sc-if>
+<span style="flex: 1; font-size: 18px; font-weight: 800; padding-left: 6px">{{title}}</span>
+</div>
+<ol aria-label="Шаги" style="margin: 0; padding: 0 8px; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{steps}}" as="st" hint-placeholder-count="3"><li style="display: flex; flex-direction: column; gap: 5px"><span style="{{st.bar}}"></span><span style="{{st.label}}">{{st.name}}</span></li></sc-for>
+</ol>
+</header>
+
+<div class="hs" style="flex: 1; overflow-y: auto">
+
+<!-- ШАГ 1: КОРЗИНА -->
+<sc-if value="{{isCart}}" hint-placeholder-val="{{ true }}">
+<div style="padding: 12px 16px 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="padding: 10px 12px; border-radius: 12px; background: #FEF6E4; display: flex; align-items: center; gap: 10px; font-size: 14px; color: #6B4A06; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Места держим до 10:42 по Бали</div>
+
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 800; color: #5B6B66; text-transform: uppercase; letter-spacing: .04em">{{g.label}}</span>
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="1">
+<div style="padding: 14px; border-radius: 18px; border: 1px solid #E3EAE6; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; gap: 10px; align-items: flex-start">
+<span style="font-size: 15px; font-weight: 800; line-height: 1.3">{{it.title}}</span>
+<span style="font-size: 16px; font-weight: 800; white-space: nowrap">{{it.usd}}</span>
+</div>
+<span style="font-size: 13px; color: #45544F">{{it.meta}}</span>
+<span style="font-size: 13px; color: #45544F">{{it.seller}}</span>
+<span style="{{it.cancelStyle}}">{{it.cancel}}</span>
+<sc-if value="{{it.needsLicence}}" hint-placeholder-val="{{ false }}">
+<label style="margin-top: 4px; padding: 10px 12px; border-radius: 12px; background: #F4F7F5; display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.4; font-weight: 600"><input type="checkbox" checked="{{licence}}" onChange="{{toggleLicence}}" style="width: 22px; height: 22px; flex: 0 0 auto; accent-color: #0B4F43">У меня есть права категории A и международное водительское удостоверение</label>
+</sc-if>
+<div style="display: flex; gap: 8px; margin-top: 2px">
+<button onClick="{{it.remove}}" style="height: 40px; padding: 0 12px; border: 0; background: transparent; color: #9E3F14; font-size: 14px; font-weight: 700">Удалить</button>
+<button style="height: 40px; padding: 0 12px; border: 0; background: transparent; color: #0B4F43; font-size: 14px; font-weight: 700">Изменить</button>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-for>
+
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><div style="padding: 32px 16px; text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center"><span style="font-size: 17px; font-weight: 800">Корзина пуста</span><a href="catalog.html" style="height: 48px; display: flex; align-items: center; padding: 0 20px; border-radius: 14px; background: #0B4F43; color: #FFFFFF; font-weight: 800">Найти экскурсию</a></div></sc-if>
+
+<div style="padding: 14px; border-radius: 18px; background: #F4F7F5; display: flex; flex-direction: column; gap: 8px; font-size: 15px">
+<div style="display: flex; justify-content: space-between"><span>Услуги ({{count}})</span><span style="font-weight: 700">{{sumUsd}}</span></div>
+<div style="display: flex; justify-content: space-between; color: #45544F"><span>Сервисный сбор</span><span>[размер не выбран]</span></div>
+<div style="height: 1px; background: #D5DFDA"></div>
+<div style="display: flex; justify-content: space-between; font-size: 17px; font-weight: 800"><span>Итого</span><span>{{sumUsd}}</span></div>
+<span style="font-size: 13px; color: #45544F">Списание в рупиях: {{sumIdr}}. Продавцы получают деньги после оказания услуги.</span>
+</div>
+</div>
+</sc-if>
+
+<!-- ШАГ 2: ОФОРМЛЕНИЕ -->
+<sc-if value="{{isCheckout}}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{noop}}" style="padding: 14px 16px 20px; display: flex; flex-direction: column; gap: 18px">
+<button type="button" style="height: 50px; border-radius: 14px; border: 1px solid #D5DFDA; background: #FFFFFF; font-size: 15px; font-weight: 700; color: #13201C; display: flex; align-items: center; justify-content: center; gap: 10px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#5B6B66" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="#5B6B66" stroke-width="2"/></svg>Продолжить с Google</button>
+<div style="display: flex; align-items: center; gap: 10px; color: #5B6B66; font-size: 13px"><span style="flex: 1; height: 1px; background: #E3EAE6"></span>или по почте<span style="flex: 1; height: 1px; background: #E3EAE6"></span></div>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 10px">
+<legend style="font-size: 17px; font-weight: 800; padding: 0; margin-bottom: 10px">Контакты</legend>
+<label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 700; color: #45544F">Почта для ваучеров<input type="email" value="irina@example.com" style="height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid #D5DFDA; font-size: 16px; color: #13201C"></label>
+<label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 700; color: #45544F">Имя и фамилия латиницей<input type="text" value="Irina Petrova" style="height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid #D5DFDA; font-size: 16px; color: #13201C"></label>
+<label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 700; color: #45544F">WhatsApp или Telegram для связи с гидом<input type="tel" value="+7 900 000-00-00" style="height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid #D5DFDA; font-size: 16px; color: #13201C"></label>
+<span style="font-size: 13px; color: #5B6B66">На почту придёт код для входа в кабинет. Пароль не нужен.</span>
+</fieldset>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 10px">
+<legend style="font-size: 17px; font-weight: 800; padding: 0; margin-bottom: 10px">Участники экскурсии на Батур</legend>
+<label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 700; color: #45544F">Участник 1<input type="text" value="Irina Petrova" style="height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid #D5DFDA; font-size: 16px; color: #13201C"></label>
+<label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 700; color: #45544F">Участник 2<input type="text" placeholder="Имя и фамилия" style="height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid #D5DFDA; font-size: 16px; color: #13201C"></label>
+</fieldset>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px">
+<legend style="font-size: 17px; font-weight: 800; padding: 0; margin-bottom: 10px">Способ оплаты</legend>
+<sc-for list="{{methods}}" as="m" hint-placeholder-count="3">
+<label style="{{m.style}}"><input type="radio" name="pay" checked="{{m.checked}}" onChange="{{m.pick}}" style="width: 20px; height: 20px; accent-color: #0B4F43"><span style="display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 800">{{m.name}}</span><span style="font-size: 13px; color: #45544F">{{m.note}}</span></span></label>
+</sc-for>
+</fieldset>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45"><input type="checkbox" checked="{{agree}}" onChange="{{toggleAgree}}" style="width: 22px; height: 22px; flex: 0 0 auto; accent-color: #0B4F43"><span>Я принимаю <a href="#offer" style="text-decoration: underline">условия оферты</a> и <a href="#cancel" style="text-decoration: underline">правила отмены</a> каждой услуги</span></label>
+</form>
+</sc-if>
+
+<!-- ШАГ 3: ПОДТВЕРЖДЕНИЕ -->
+<sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 20px 16px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 8px 0">
+<span style="width: 64px; height: 64px; border-radius: 50%; background: #E4F2EA; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1E7A4D" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+<h1 style="margin: 0; font-size: 24px; font-weight: 800">Заказ оплачен</h1>
+<span style="font-size: 15px; color: #45544F">Номер BK-24817 · {{sumIdr}}<br>Ваучеры отправили на irina@example.com</span>
+</div>
+<sc-for list="{{doneItems}}" as="d" hint-placeholder-count="4">
+<div style="padding: 12px 14px; border-radius: 16px; border: 1px solid #E3EAE6; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; gap: 8px"><span style="font-size: 15px; font-weight: 800">{{d.title}}</span><span style="font-size: 13px; color: #5B6B66; white-space: nowrap">{{d.when}}</span></div>
+<span style="{{d.statusStyle}}">{{d.status}}</span>
+</div>
+</sc-for>
+<div style="padding: 12px 14px; border-radius: 14px; background: #F4F7F5; font-size: 14px; line-height: 1.45">Ваучеры откроются и без интернета: сохраните поездку на телефон. Напомним о трансфере за 2 часа.</div>
+</div>
+</sc-if>
+</div>
+
+<!-- Нижняя панель -->
+<div style="flex: 0 0 auto; border-top: 1px solid #E3EAE6; padding: 10px 16px 14px; display: flex; flex-direction: column; gap: 6px">
+<sc-if value="{{isCart}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{blockReason}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #9E3F14; font-weight: 700">{{blockReason}}</span></sc-if>
+<button onClick="{{goCheckout}}" disabled="{{cartBlocked}}" style="{{primaryStyle}}">Оформить · {{sumUsd}}</button>
+</sc-if>
+<sc-if value="{{isCheckout}}" hint-placeholder-val="{{ false }}">
+<span style="font-size: 13px; color: #45544F">К списанию <b>{{sumIdr}}</b> (≈ {{sumUsd}})</span>
+<button onClick="{{pay}}" disabled="{{payBlocked}}" style="{{payStyle}}">Оплатить {{sumIdr}}</button>
+</sc-if>
+<sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+<a href="account.html" style="height: 54px; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: #0B4F43; color: #FFFFFF; font-size: 16px; font-weight: 800">Открыть мою поездку</a>
+</sc-if>
+</div>
+
+</div>
+</x-dc>
+<script type="text/dc-logic">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: 'cart', removed: {}, licence: false, agree: false, method: 'card' };
+  }
+  renderVals() {
+    var s = this.state;
+    var self = this;
+    function rp(n) { return 'Rp\u00a0' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'); }
+    var ITEMS = [
+      { id: 'tr', group: '12 янв, вт · прилёт', title: 'Трансфер из аэропорта в Чангу', meta: '21:40 · 1 машина до 4 человек · рейс указать при оформлении', seller: 'Kuta Transfer · лицензия проверена', cancel: 'Бесплатная отмена до 11 янв, 21:40', free: true, usd: 19, idr: 304000, when: '12 янв, 21:40', status: 'Подтверждено · ваучер готов', ok: true },
+      { id: 'bt', group: '13 янв, ср', title: 'Восход на вулкане Батур с завтраком', meta: '02:00 сбор у отеля · 2 взрослых', seller: 'Bali Trek Tours · лицензия проверена', cancel: 'Бесплатная отмена до 12 янв, 02:00', free: true, usd: 106, idr: 1700000, when: '13 янв, 02:00', status: 'Подтверждено · ваучер готов', ok: true },
+      { id: 'bk', group: '13–19 янв', title: 'Байк Honda Scoopy, 7 суток', meta: 'Доставка в Чангу 13 янв к 10:00 · шлем включён', seller: 'Canggu Rent · лицензия проверена', cancel: 'Отмена: 50% возврата позже 72 ч до начала', free: false, usd: 63, idr: 1008000, licence: true, when: '13–19 янв', status: 'Ждёт подтверждения продавца, до 24 ч', ok: false },
+      { id: 'vs', group: 'Без даты', title: 'Продление визы по прилёту на 30 дней', meta: 'Срок 5–7 рабочих дней · документы загрузите после оплаты', seller: 'Bali Visa Agent · лицензия проверена', cancel: 'Бесплатная отмена до загрузки документов', free: true, usd: 52, idr: 832000, when: 'после оплаты', status: 'Загрузите документы в кабинете', ok: false }
+    ];
+    var live = ITEMS.filter(function (it) { return !s.removed[it.id]; });
+    var groups = [];
+    live.forEach(function (it) {
+      var g = groups.filter(function (x) { return x.label === it.group; })[0];
+      if (!g) { g = { label: it.group, items: [] }; groups.push(g); }
+      g.items.push({
+        title: it.title, meta: it.meta, seller: it.seller, cancel: it.cancel, usd: '$' + it.usd,
+        cancelStyle: 'font-size: 13px; font-weight: 700; color: ' + (it.free ? '#1E7A4D' : '#6B4A06'),
+        needsLicence: !!it.licence,
+        remove: function () { var r = Object.assign({}, self.state.removed); r[it.id] = true; self.setState({ removed: r }); }
+      });
+    });
+    var usd = live.reduce(function (a, it) { return a + it.usd; }, 0);
+    var idr = live.reduce(function (a, it) { return a + it.idr; }, 0);
+    var hasBike = live.some(function (it) { return it.licence; });
+    var reason = live.length === 0 ? '' : (hasBike && !s.licence ? 'Отметьте права для аренды байка' : '');
+    var cartBlocked = live.length === 0 || !!reason;
+    var payBlocked = !s.agree;
+    var order = ['cart', 'checkout', 'done'];
+    var names = ['Корзина', 'Оформление', 'Готово'];
+    var idx = order.indexOf(s.step);
+    var steps = names.map(function (n, i) {
+      return { name: n, bar: 'height: 4px; border-radius: 2px; background: ' + (i <= idx ? '#0B4F43' : '#E3EAE6'), label: 'font-size: 12px; font-weight: ' + (i === idx ? '800' : '600') + '; color: ' + (i <= idx ? '#0B4F43' : '#5B6B66') };
+    });
+    var M = [['card', 'Банковская карта', 'Visa, Mastercard, JCB'], ['qris', 'QRIS', 'Сканируйте код в приложении банка'], ['wallet', 'Кошелёк', 'GoPay, OVO, DANA, ShopeePay']];
+    var methods = M.map(function (m) {
+      var act = s.method === m[0];
+      return { name: m[1], note: m[2], checked: act, pick: function () { self.setState({ method: m[0] }); }, style: 'display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 14px; border-radius: 14px; ' + (act ? 'border: 2px solid #0B4F43; background: #F4F7F5' : 'border: 1px solid #D5DFDA; background: #FFFFFF') };
+    });
+    var btn = 'height: 54px; width: 100%; border: 0; border-radius: 14px; font-size: 16px; font-weight: 800; ';
+    var doneItems = live.map(function (it) { return { title: it.title, when: it.when, status: it.status, statusStyle: 'font-size: 13px; font-weight: 800; color: ' + (it.ok ? '#1E7A4D' : '#6B4A06') }; });
+    return {
+      isCart: s.step === 'cart', isCheckout: s.step === 'checkout', isDone: s.step === 'done',
+      title: s.step === 'cart' ? 'Корзина' : s.step === 'checkout' ? 'Оформление и оплата' : 'Готово',
+      steps: steps, groups: groups, empty: live.length === 0, count: live.length,
+      sumUsd: '$' + usd, sumIdr: rp(idr),
+      licence: s.licence, toggleLicence: function () { self.setState({ licence: !self.state.licence }); },
+      blockReason: reason, cartBlocked: cartBlocked,
+      primaryStyle: btn + (cartBlocked ? 'background: #D5DFDA; color: #5B6B66; cursor: default' : 'background: #C2531F; color: #FFFFFF'),
+      payStyle: btn + (payBlocked ? 'background: #D5DFDA; color: #5B6B66; cursor: default' : 'background: #C2531F; color: #FFFFFF'),
+      payBlocked: payBlocked,
+      methods: methods, agree: s.agree, toggleAgree: function () { self.setState({ agree: !self.state.agree }); },
+      doneItems: doneItems,
+      goCart: function () { self.setState({ step: 'cart' }); },
+      goCheckout: function () { if (!cartBlocked) self.setState({ step: 'checkout' }); },
+      pay: function () { if (self.state.agree) self.setState({ step: 'done' }); },
+      noop: function (e) { if (e && e.preventDefault) e.preventDefault(); }
+    };
+  }
+}
+</script>
+<script src="dc.js"></script>
+</body>
+</html>

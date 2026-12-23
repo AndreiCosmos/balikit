@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BaliKit — карточка экскурсии (макет)</title>
+<style>body{margin:0;background:#EEF3EF;display:flex;justify-content:center;align-items:flex-start}</style>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;color:#13201C}
+a{color:#0B4F43;text-decoration:none}a:hover{color:#063A31}
+button{font-family:inherit;cursor:pointer}
+.hs{scrollbar-width:none}.hs::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #FFFFFF; display: flex; flex-direction: column">
+
+<header style="flex: 0 0 auto; height: 60px; display: flex; align-items: center; gap: 4px; padding: 0 8px; border-bottom: 1px solid #E3EAE6">
+<a href="catalog.html" aria-label="Назад к каталогу" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #13201C"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+<span style="flex: 1; font-size: 15px; font-weight: 700; color: #45544F">Экскурсии · Кинтамани</span>
+<button aria-label="Поделиться" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#13201C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></svg></button>
+<button onClick="{{toggleFav}}" aria-label="В избранное" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="{{favFill}}" stroke="#C2531F" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+</header>
+
+<div class="hs" style="flex: 1; overflow-y: auto">
+<div style="position: relative">
+<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; background: #D7E4DF; display: flex; align-items: center; justify-content: center; color: #45544F; font-size: 14px; font-weight: 600">Фото: рассвет над Батуром</div>
+<span style="position: absolute; right: 12px; bottom: 12px; padding: 5px 10px; border-radius: 99px; background: rgba(19,32,28,.75); color: #FFFFFF; font-size: 12px; font-weight: 700">1 / 12</span>
+</div>
+
+<section style="padding: 16px 16px 0; display: flex; flex-direction: column; gap: 10px">
+<span style="align-self: flex-start; padding: 5px 10px; border-radius: 99px; background: #E4F2EA; color: #1E7A4D; font-size: 12px; font-weight: 800; display: flex; align-items: center; gap: 4px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Лицензия продавца проверена</span>
+<h1 style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em">Восход на вулкане Батур с завтраком</h1>
+<a href="#reviews" style="font-size: 14px; font-weight: 700; color: #13201C">★ 4,9 · <span style="text-decoration: underline">312 отзывов</span> · 2 100 туристов</a>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 4px">
+<div style="padding: 10px 12px; border-radius: 14px; background: #F4F7F5"><div style="font-size: 12px; color: #5B6B66; font-weight: 600">Длительность</div><div style="font-size: 14px; font-weight: 800">9 ч, с 02:00</div></div>
+<div style="padding: 10px 12px; border-radius: 14px; background: #F4F7F5"><div style="font-size: 12px; color: #5B6B66; font-weight: 600">Трансфер</div><div style="font-size: 14px; font-weight: 800">Из отеля, включён</div></div>
+<div style="padding: 10px 12px; border-radius: 14px; background: #F4F7F5"><div style="font-size: 12px; color: #5B6B66; font-weight: 600">Язык гида</div><div style="font-size: 14px; font-weight: 800">Русский, English</div></div>
+<div style="padding: 10px 12px; border-radius: 14px; background: #F4F7F5"><div style="font-size: 12px; color: #5B6B66; font-weight: 600">Группа</div><div style="font-size: 14px; font-weight: 800">До 12 человек</div></div>
+</div>
+</section>
+
+<!-- Выбор даты и участников -->
+<section style="margin: 20px 16px 0; padding: 16px; border-radius: 20px; border: 1px solid #D5DFDA; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 17px; font-weight: 800">Выберите дату</span>
+<div class="hs" style="display: flex; gap: 8px; overflow-x: auto">
+<sc-for list="{{dates}}" as="d" hint-placeholder-count="6">
+<button onClick="{{d.pick}}" disabled="{{d.off}}" style="{{d.style}}"><span style="font-size: 12px; font-weight: 600">{{d.wd}}</span><span style="font-size: 17px; font-weight: 800">{{d.day}}</span><span style="font-size: 11px; font-weight: 600">{{d.note}}</span></button>
+</sc-for>
+</div>
+<span style="font-size: 13px; color: #45544F">Сбор в 02:00 у отеля, время по Бали (UTC+8). Осталось мест: {{seatsLeft}}</span>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; justify-content: space-between; min-height: 52px">
+<div><div style="font-size: 15px; font-weight: 700">Взрослые</div><div style="font-size: 13px; color: #5B6B66">$53 · Rp 850 000</div></div>
+<div style="display: flex; align-items: center; gap: 12px"><button onClick="{{decA}}" aria-label="Меньше взрослых" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #D5DFDA; background: #FFFFFF; font-size: 20px; font-weight: 700; color: #13201C">−</button><span style="min-width: 16px; text-align: center; font-size: 17px; font-weight: 800">{{adults}}</span><button onClick="{{incA}}" aria-label="Больше взрослых" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #D5DFDA; background: #FFFFFF; font-size: 20px; font-weight: 700; color: #13201C">+</button></div>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; min-height: 52px">
+<div><div style="font-size: 15px; font-weight: 700">Дети 10–15 лет</div><div style="font-size: 13px; color: #5B6B66">$40 · Rp 640 000</div></div>
+<div style="display: flex; align-items: center; gap: 12px"><button onClick="{{decK}}" aria-label="Меньше детей" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #D5DFDA; background: #FFFFFF; font-size: 20px; font-weight: 700; color: #13201C">−</button><span style="min-width: 16px; text-align: center; font-size: 17px; font-weight: 800">{{kids}}</span><button onClick="{{incK}}" aria-label="Больше детей" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #D5DFDA; background: #FFFFFF; font-size: 20px; font-weight: 700; color: #13201C">+</button></div>
+</div>
+</div>
+<div style="padding: 12px; border-radius: 14px; background: #E4F2EA; display: flex; gap: 10px; align-items: flex-start">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E7A4D" stroke-width="2.2" aria-hidden="true" style="flex: 0 0 auto; margin-top: 1px"><path d="M5 12l5 5 9-10"/></svg>
+<span style="font-size: 14px; line-height: 1.45; color: #13201C"><b>Бесплатная отмена до {{cancelUntil}}.</b> Позже — без возврата. Подтверждение сразу после оплаты.</span>
+</div>
+</section>
+
+<section style="padding: 22px 16px 0; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 19px; font-weight: 800">Что включено</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px">
+<li style="display: flex; gap: 10px"><span style="color: #1E7A4D; font-weight: 800">✓</span>Трансфер из отеля в южных районах и Убуде</li>
+<li style="display: flex; gap: 10px"><span style="color: #1E7A4D; font-weight: 800">✓</span>Гид-проводник, фонарик</li>
+<li style="display: flex; gap: 10px"><span style="color: #1E7A4D; font-weight: 800">✓</span>Завтрак на вершине, вода</li>
+<li style="display: flex; gap: 10px"><span style="color: #9E3F14; font-weight: 800">✕</span>Входной сбор в парк — оплачивается на месте</li>
+</ul>
+<h2 style="margin: 12px 0 0; font-size: 19px; font-weight: 800">Что важно знать</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #2E3D38">Подъём 2 часа по тропе средней сложности. С 10 лет. Нужны закрытая обувь и тёплая кофта: на вершине около +10°.</p>
+<a href="#map" style="min-height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 14px; border-radius: 14px; background: #F4F7F5; color: #13201C; font-size: 15px; font-weight: 700"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B4F43" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Точка сбора и маршрут на карте</a>
+</section>
+
+<!-- Продавец -->
+<section style="margin: 22px 16px 0; padding: 14px; border-radius: 20px; background: #F4F7F5; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="width: 48px; height: 48px; border-radius: 50%; background: #0B4F43; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px">BT</span>
+<div style="flex: 1"><div style="font-size: 15px; font-weight: 800">Bali Trek Tours</div><div style="font-size: 13px; color: #45544F">Туроператор · отвечает за 1 час · на площадке с 2026</div></div>
+</div>
+<div style="display: flex; gap: 8px"><a href="#chat" style="flex: 1; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; border: 1px solid #0B4F43; color: #0B4F43; font-weight: 800; font-size: 14px">Написать</a><a href="#seller" style="flex: 1; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #FFFFFF; color: #13201C; font-weight: 700; font-size: 14px; border: 1px solid #D5DFDA">Все услуги</a></div>
+</section>
+
+<!-- Отзывы -->
+<section id="reviews" style="padding: 22px 16px 24px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 19px; font-weight: 800">Отзывы · ★ 4,9</h2>
+<div style="padding: 14px; border-radius: 16px; border: 1px solid #E3EAE6; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between"><span style="font-size: 14px; font-weight: 800">Ирина, Москва</span><span style="font-size: 13px; color: #5B6B66">★★★★★ · декабрь</span></div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5">Забрали из Чангу вовремя, гид говорил по-русски. Рассвет того стоил, завтрак на вершине простой, но горячий.</p>
+</div>
+<div style="padding: 14px; border-radius: 16px; border: 1px solid #E3EAE6; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between"><span style="font-size: 14px; font-weight: 800">Tom, Sydney</span><span style="font-size: 13px; color: #5B6B66">★★★★★ · ноябрь</span></div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5">{{reviewText}}</p>
+<button onClick="{{toggleTr}}" style="align-self: flex-start; height: 36px; padding: 0; border: 0; background: transparent; color: #0B4F43; font-size: 13px; font-weight: 800">{{trLabel}}</button>
+</div>
+<span style="font-size: 13px; color: #5B6B66">Отзывы оставляют только туристы, которые купили эту экскурсию.</span>
+</section>
+</div>
+
+<!-- Нижняя панель покупки -->
+<div style="flex: 0 0 auto; border-top: 1px solid #E3EAE6; background: #FFFFFF; padding: 10px 16px 14px; display: flex; align-items: center; gap: 12px">
+<div style="flex: 1; min-width: 0"><div style="font-size: 20px; font-weight: 800">{{totalUsd}}</div><div style="font-size: 12px; color: #5B6B66">{{totalIdr}} · {{people}}</div></div>
+<button onClick="{{addToCart}}" style="height: 54px; padding: 0 24px; border: 0; border-radius: 14px; background: #C2531F; color: #FFFFFF; font-size: 16px; font-weight: 800">В корзину</button>
+</div>
+
+<sc-if value="{{added}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(19,32,28,.45); display: flex; flex-direction: column; justify-content: flex-end">
+<button onClick="{{closeAdded}}" aria-label="Закрыть" style="flex: 1; border: 0; background: transparent"></button>
+<div style="background: #FFFFFF; border-radius: 24px 24px 0 0; padding: 10px 16px 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="width: 40px; height: 5px; border-radius: 3px; background: #D5DFDA; align-self: center"></div>
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 36px; height: 36px; border-radius: 50%; background: #E4F2EA; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E7A4D" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span style="font-size: 18px; font-weight: 800">Добавлено в корзину</span></div>
+<span style="font-size: 14px; color: #45544F">Места держим 15 минут. В корзине можно добавить другие услуги и оплатить всё вместе.</span>
+<span style="font-size: 14px; font-weight: 800">Часто берут вместе</span>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 14px; background: #F4F7F5"><span style="font-size: 14px; font-weight: 700">Байк Honda Scoopy с доставкой</span><span style="font-size: 14px; font-weight: 800; white-space: nowrap">$9 / сутки</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 14px; background: #F4F7F5"><span style="font-size: 14px; font-weight: 700">Продление визы по прилёту</span><span style="font-size: 14px; font-weight: 800; white-space: nowrap">$52</span></div>
+</div>
+<a href="checkout.html" style="height: 54px; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: #0B4F43; color: #FFFFFF; font-size: 16px; font-weight: 800">Перейти в корзину</a>
+<button onClick="{{closeAdded}}" style="height: 44px; border: 0; background: transparent; color: #0B4F43; font-size: 15px; font-weight: 700">Продолжить выбор</button>
+</div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/dc-logic">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { date: 1, adults: 2, kids: 0, fav: false, tr: false, added: false };
+  }
+  renderVals() {
+    var s = this.state;
+    var self = this;
+    var D = [
+      { wd: 'вт', day: '12', note: '8 мест', seats: 8, prev: '11 янв, 02:00' },
+      { wd: 'ср', day: '13', note: '5 мест', seats: 5, prev: '12 янв, 02:00' },
+      { wd: 'чт', day: '14', note: 'нет мест', seats: 0, prev: '' },
+      { wd: 'пт', day: '15', note: '11 мест', seats: 11, prev: '14 янв, 02:00' },
+      { wd: 'сб', day: '16', note: '2 места', seats: 2, prev: '15 янв, 02:00' },
+      { wd: 'вс', day: '17', note: '9 мест', seats: 9, prev: '16 янв, 02:00' }
+    ];
+    var dates = D.map(function (d, i) {
+      var act = s.date === i;
+      var off = d.seats === 0;
+      return { wd: d.wd, day: d.day, note: d.note, off: off, pick: function () { if (off) return; var a = Math.min(self.state.adults, d.seats); self.setState({ date: i, adults: a, kids: Math.max(0, Math.min(self.state.kids, d.seats - a)) }); },
+        style: 'flex: 0 0 auto; width: 64px; height: 76px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; ' + (off ? 'background: #F4F7F5; color: #8A9792; border: 1px solid #F4F7F5; text-decoration: line-through; cursor: default' : act ? 'background: #0B4F43; color: #FFFFFF; border: 1px solid #0B4F43' : 'background: #FFFFFF; color: #13201C; border: 1px solid #D5DFDA') };
+    });
+    var cur = D[s.date];
+    var maxP = cur.seats;
+    var usd = s.adults * 53 + s.kids * 40;
+    var idr = s.adults * 850000 + s.kids * 640000;
+    var n = s.adults + s.kids;
+    var word = n === 1 ? 'участник' : (n >= 2 && n <= 4) ? 'участника' : 'участников';
+    return {
+      dates: dates,
+      seatsLeft: cur.seats,
+      cancelUntil: cur.prev,
+      adults: s.adults, kids: s.kids,
+      totalUsd: '$' + usd,
+      totalIdr: 'Rp ' + idr.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'),
+      people: n + ' ' + word,
+      favFill: s.fav ? '#C2531F' : 'none',
+      toggleFav: function () { self.setState({ fav: !self.state.fav }); },
+      reviewText: s.tr ? 'Лучшее утро поездки. Гид Made шёл в нашем темпе и помогал на крутых участках. Возьмите перчатки — на вершине ветрено.' : 'Best morning of our trip. Our guide Made kept a comfortable pace and helped on the steep bits. Bring gloves, it gets windy at the top.',
+      trLabel: s.tr ? 'Показать оригинал' : 'Перевести на русский',
+      toggleTr: function () { self.setState({ tr: !self.state.tr }); },
+      incA: function () { if (self.state.adults + self.state.kids < maxP) self.setState({ adults: self.state.adults + 1 }); },
+      decA: function () { if (self.state.adults > 1) self.setState({ adults: self.state.adults - 1 }); },
+      incK: function () { if (self.state.adults + self.state.kids < maxP) self.setState({ kids: self.state.kids + 1 }); },
+      decK: function () { if (self.state.kids > 0) self.setState({ kids: self.state.kids - 1 }); },
+      added: s.added,
+      addToCart: function () { self.setState({ added: true }); },
+      closeAdded: function () { self.setState({ added: false }); }
+    };
+  }
+}
+</script>
+<script src="dc.js"></script>
+</body>
+</html>

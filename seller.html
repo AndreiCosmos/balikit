@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BaliKit — кабинет продавца (макет)</title>
+<style>body{margin:0;background:#EEF3EF;display:flex;justify-content:center;align-items:flex-start}</style>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;color:#13201C}
+a{color:#0B4F43;text-decoration:none}a:hover{color:#063A31}
+button{font-family:inherit;cursor:pointer}
+.hs{scrollbar-width:none}.hs::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F4F7F5; display: flex; flex-direction: column">
+
+<header style="flex: 0 0 auto; padding: 12px 16px 0; background: #FFFFFF; border-bottom: 1px solid #E3EAE6; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="width: 44px; height: 44px; border-radius: 50%; background: #0B4F43; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 800">BT</span>
+<div style="flex: 1; min-width: 0"><div style="font-size: 17px; font-weight: 800">Bali Trek Tours</div><div style="font-size: 12px; font-weight: 700; color: #1E7A4D">{{t.verified}}</div></div>
+<div role="group" aria-label="Язык кабинета" style="display: flex; background: #EEF3EF; border-radius: 99px; padding: 3px">
+<button onClick="{{setRu}}" style="{{ruStyle}}">RU</button>
+<button onClick="{{setId}}" style="{{idStyle}}">ID</button>
+</div>
+</div>
+<div role="tablist" aria-label="Разделы" class="hs" style="display: flex; gap: 2px; overflow-x: auto">
+<sc-for list="{{tabs}}" as="tb" hint-placeholder-count="5"><button role="tab" onClick="{{tb.pick}}" style="{{tb.style}}">{{tb.label}}</button></sc-for>
+</div>
+</header>
+
+<div class="hs" style="flex: 1; overflow-y: auto">
+
+<!-- СЕГОДНЯ -->
+<sc-if value="{{isToday}}" hint-placeholder-val="{{ true }}">
+<div style="padding: 14px 16px 20px; display: flex; flex-direction: column; gap: 12px">
+
+<sc-if value="{{pending}}" hint-placeholder-val="{{ true }}">
+<div style="padding: 14px; border-radius: 18px; background: #FFFFFF; border: 2px solid #C2531F; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 13px; font-weight: 800; color: #9E3F14">{{t.waiting}}</span><span style="font-size: 13px; font-weight: 700; color: #9E3F14">{{t.left}}</span></div>
+<span style="font-size: 16px; font-weight: 800">Восход на Батуре · 15 янв, 02:00</span>
+<span style="font-size: 14px; color: #45544F">3 {{t.people}} · Tom Walker · EN · Семиньяк</span>
+<span style="font-size: 14px; color: #45544F">{{t.amount}}: <b style="color: #13201C">Rp 2 550 000</b></span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 4px">
+<button onClick="{{confirm}}" style="height: 50px; border: 0; border-radius: 12px; background: #0B4F43; color: #FFFFFF; font-size: 15px; font-weight: 800">{{t.accept}}</button>
+<button onClick="{{askDecline}}" style="height: 50px; border-radius: 12px; border: 1px solid #D5DFDA; background: #FFFFFF; color: #13201C; font-size: 15px; font-weight: 700">{{t.decline}}</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{justConfirmed}}" hint-placeholder-val="{{ false }}"><div style="padding: 12px 14px; border-radius: 14px; background: #E4F2EA; color: #1E7A4D; font-size: 14px; font-weight: 700">{{t.confirmedMsg}}</div></sc-if>
+
+<span style="font-size: 13px; font-weight: 800; color: #5B6B66; text-transform: uppercase; letter-spacing: .04em">{{t.todayTomorrow}}</span>
+<sc-for list="{{jobs}}" as="j" hint-placeholder-count="2">
+<div style="padding: 14px; border-radius: 18px; background: #FFFFFF; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; gap: 8px"><span style="font-size: 15px; font-weight: 800">{{j.when}}</span><span style="{{j.badgeStyle}}">{{j.badge}}</span></div>
+<span style="font-size: 15px; font-weight: 700">{{j.title}}</span>
+<span style="font-size: 14px; color: #45544F">{{j.who}}</span>
+<div style="display: flex; gap: 8px; margin-top: 4px">
+<a href="#call" style="flex: 1; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; border: 1px solid #D5DFDA; color: #13201C; font-size: 14px; font-weight: 700">WhatsApp</a>
+<button onClick="{{j.done}}" disabled="{{j.isDone}}" style="{{j.doneStyle}}">{{j.doneLabel}}</button>
+</div>
+</div>
+</sc-for>
+<div style="padding: 12px 14px; border-radius: 14px; background: #DCEEF0; font-size: 14px; line-height: 1.45">{{t.botNote}}</div>
+</div>
+</sc-if>
+
+<!-- КАЛЕНДАРЬ -->
+<sc-if value="{{isCal}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 14px 16px 20px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 16px; font-weight: 800">Восход на Батуре · {{t.jan}}</span>
+<span style="font-size: 14px; color: #45544F">{{t.calHint}}</span>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{cal}}" as="c" hint-placeholder-count="12"><button onClick="{{c.toggle}}" style="{{c.style}}"><span style="font-size: 12px; font-weight: 600">{{c.wd}}</span><span style="font-size: 18px; font-weight: 800">{{c.day}}</span><span style="font-size: 11px; font-weight: 700">{{c.note}}</span></button></sc-for>
+</div>
+<div style="padding: 14px; border-radius: 16px; background: #FFFFFF; display: flex; flex-direction: column; gap: 10px">
+<label style="display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 14px; font-weight: 700">{{t.priceAdult}}<input type="text" value="850 000" style="width: 120px; height: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid #D5DFDA; font: inherit; font-size: 15px; text-align: right"></label>
+<label style="display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 14px; font-weight: 700">{{t.seats}}<input type="text" value="12" style="width: 120px; height: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid #D5DFDA; font: inherit; font-size: 15px; text-align: right"></label>
+<label style="display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; font-weight: 700">{{t.instant}}<input type="checkbox" checked="{{instant}}" onChange="{{toggleInstant}}" style="width: 22px; height: 22px; accent-color: #0B4F43"></label>
+</div>
+</div>
+</sc-if>
+
+<!-- ВЫПЛАТЫ -->
+<sc-if value="{{isPay}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 14px 16px 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="padding: 16px; border-radius: 18px; background: #0B4F43; color: #FFFFFF; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; font-weight: 700; color: #BFE3D9">{{t.toPay}}</span>
+<span style="font-size: 28px; font-weight: 800">Rp 2 040 000</span>
+<span style="font-size: 13px; color: #D9EEE8">{{t.nextPayout}}</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<div style="padding: 12px; border-radius: 16px; background: #FFFFFF"><div style="font-size: 12px; font-weight: 700; color: #5B6B66">{{t.awaitService}}</div><div style="font-size: 17px; font-weight: 800">Rp 5 100 000</div></div>
+<div style="padding: 12px; border-radius: 16px; background: #FFFFFF"><div style="font-size: 12px; font-weight: 700; color: #5B6B66">{{t.hold}}</div><div style="font-size: 17px; font-weight: 800">Rp 1 700 000</div></div>
+</div>
+<span style="font-size: 13px; color: #45544F; line-height: 1.45">{{t.payRule}}</span>
+<span style="font-size: 13px; font-weight: 800; color: #5B6B66; text-transform: uppercase; letter-spacing: .04em">{{t.history}}</span>
+<div style="border-radius: 16px; background: #FFFFFF; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; padding: 12px 14px; border-bottom: 1px solid #E3EAE6; font-size: 14px"><span>16 дек · 4 заказа</span><b>Rp 3 400 000</b></div>
+<div style="display: flex; justify-content: space-between; padding: 12px 14px; border-bottom: 1px solid #E3EAE6; font-size: 14px"><span>9 дек · 2 заказа</span><b>Rp 1 700 000</b></div>
+<div style="display: flex; justify-content: space-between; padding: 12px 14px; font-size: 14px"><span>2 дек · 3 заказа</span><b>Rp 2 550 000</b></div>
+</div>
+</div>
+</sc-if>
+
+<!-- ПОДКЛЮЧЕНИЕ -->
+<sc-if value="{{isOnb}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 14px 16px 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="padding: 14px; border-radius: 18px; background: #FFFFFF; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 16px; font-weight: 800">{{t.onbTitle}}</span>
+<div style="height: 8px; border-radius: 4px; background: #E3EAE6; overflow: hidden"><div style="width: 80%; height: 100%; background: #0B4F43"></div></div>
+<span style="font-size: 13px; color: #45544F">{{t.onbNote}}</span>
+</div>
+<sc-for list="{{onb}}" as="o" hint-placeholder-count="6">
+<div style="padding: 12px 14px; border-radius: 16px; background: #FFFFFF; display: flex; gap: 12px; align-items: center">
+<span style="{{o.dot}}">{{o.mark}}</span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 800">{{o.name}}</span><span style="font-size: 13px; color: #45544F">{{o.note}}</span></span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+
+<!-- Отклонение -->
+<sc-if value="{{declineOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(19,32,28,.45); display: flex; flex-direction: column; justify-content: flex-end">
+<button onClick="{{closeAll}}" aria-label="Закрыть" style="flex: 1; border: 0; background: transparent"></button>
+<div style="background: #FFFFFF; border-radius: 24px 24px 0 0; padding: 10px 16px 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="width: 40px; height: 5px; border-radius: 3px; background: #D5DFDA; align-self: center"></div>
+<span style="font-size: 19px; font-weight: 800">{{t.declineQ}}</span>
+<span style="font-size: 14px; line-height: 1.45; color: #45544F">{{t.declineNote}}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{reasons}}" as="r" hint-placeholder-count="3"><button onClick="{{r.pick}}" style="{{r.style}}">{{r.name}}</button></sc-for></div>
+<button onClick="{{decline}}" style="height: 52px; border: 0; border-radius: 14px; background: #9E3F14; color: #FFFFFF; font-size: 16px; font-weight: 800">{{t.declineDo}}</button>
+<button onClick="{{closeAll}}" style="height: 44px; border: 0; background: transparent; color: #0B4F43; font-size: 15px; font-weight: 700">{{t.back}}</button>
+</div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/dc-logic">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { lang: 'ru', tab: 'today', pending: true, confirmed: false, sheet: null, reason: 0, done: {}, closed: { 3: true }, instant: false };
+  }
+  renderVals() {
+    var s = this.state;
+    var self = this;
+    var T = {
+      ru: { verified: '✓ Лицензия проверена', today: 'Сегодня', cal: 'Календарь', pay: 'Выплаты', onbTab: 'Подключение', waiting: 'Новый заказ · ждёт ответа', left: 'ответить до 18:20', people: 'чел.', amount: 'Сумма заказа', accept: 'Подтвердить', decline: 'Отклонить', confirmedMsg: 'Заказ подтверждён, туристу ушёл ваучер.', todayTomorrow: 'Сегодня и завтра', done: 'Оказано', doneDone: 'Отмечено', botNote: 'Новые заказы приходят и в Telegram-бот: там те же кнопки «Подтвердить», «Отклонить» и «Оказано».', jan: 'январь', calHint: 'Нажмите на дату, чтобы закрыть или открыть её для продажи.', closedL: 'закрыто', priceAdult: 'Цена за взрослого, Rp', seats: 'Мест на дату', instant: 'Мгновенное подтверждение', toPay: 'К выплате', nextPayout: 'Ближайшая выплата 23 января на счёт BCA •• 4417', awaitService: 'Ждут оказания', hold: 'Удерживаем 3 дня', payRule: 'Деньги за заказ становятся доступны через 3 дня после отметки «Оказано», если турист не открыл спор. Комиссия площадки уже вычтена.', history: 'История выплат', onbTitle: 'Так раздел видит новый продавец: 4 из 5 шагов', onbNote: 'Карточки опубликуются, когда модератор проверит лицензию. Обычно до 1 рабочего дня.', declineQ: 'Отклонить заказ?', declineNote: 'Турист получит полный возврат. Отклонение подтверждённых заказов снижает рейтинг, а частые отклонения скрывают карточку из поиска до разбора.', declineDo: 'Отклонить заказ', back: 'Назад', r1: 'Нет мест', r2: 'Погода', r3: 'Нет гида на эту дату' },
+      id: { verified: '✓ Lisensi terverifikasi', today: 'Hari ini', cal: 'Kalender', pay: 'Pembayaran', onbTab: 'Pendaftaran', waiting: 'Pesanan baru · menunggu jawaban', left: 'jawab sebelum 18:20', people: 'orang', amount: 'Total pesanan', accept: 'Terima', decline: 'Tolak', confirmedMsg: 'Pesanan diterima, voucher dikirim ke tamu.', todayTomorrow: 'Hari ini dan besok', done: 'Selesai', doneDone: 'Ditandai', botNote: 'Pesanan baru juga masuk ke bot Telegram dengan tombol Terima, Tolak dan Selesai.', jan: 'Januari', calHint: 'Ketuk tanggal untuk menutup atau membuka penjualan.', closedL: 'tutup', priceAdult: 'Harga dewasa, Rp', seats: 'Kursi per tanggal', instant: 'Konfirmasi instan', toPay: 'Siap dibayar', nextPayout: 'Pembayaran berikutnya 23 Januari ke BCA •• 4417', awaitService: 'Menunggu layanan', hold: 'Ditahan 3 hari', payRule: 'Dana tersedia 3 hari setelah ditandai Selesai jika tamu tidak membuka sengketa. Komisi sudah dipotong.', history: 'Riwayat pembayaran', onbTitle: 'Tampilan untuk penjual baru: 4 dari 5 langkah', onbNote: 'Produk tayang setelah moderator memeriksa lisensi, biasanya 1 hari kerja.', declineQ: 'Tolak pesanan?', declineNote: 'Tamu mendapat pengembalian penuh. Penolakan menurunkan rating dan penolakan sering menyembunyikan produk dari pencarian.', declineDo: 'Tolak pesanan', back: 'Kembali', r1: 'Penuh', r2: 'Cuaca', r3: 'Tidak ada pemandu' }
+    };
+    var t = T[s.lang];
+    var on = 'height: 34px; min-width: 40px; padding: 0 10px; border: 0; border-radius: 99px; background: #0B4F43; color: #FFFFFF; font-weight: 800; font-size: 13px';
+    var off = 'height: 34px; min-width: 40px; padding: 0 10px; border: 0; border-radius: 99px; background: transparent; color: #45544F; font-weight: 700; font-size: 13px';
+    var TABS = [['today', t.today], ['cal', t.cal], ['pay', t.pay], ['onb', t.onbTab]];
+    var tabs = TABS.map(function (tb) {
+      var act = s.tab === tb[0];
+      return { label: tb[1], pick: function () { self.setState({ tab: tb[0] }); }, style: 'flex: 0 0 auto; height: 44px; padding: 0 14px; border: 0; background: transparent; font-size: 14px; font-weight: 800; ' + (act ? 'color: #0B4F43; box-shadow: inset 0 -3px 0 #0B4F43' : 'color: #5B6B66') };
+    });
+    var J = [
+      { id: 'a', when: '13 янв, 02:00', title: 'Восход на Батуре', who: 'Irina Petrova ×2 · RU · Чангу', badge: 'Подтверждён' },
+      { id: 'b', when: '13 янв, 02:00', title: 'Восход на Батуре', who: 'Lena Schmidt ×1 · EN · Убуд', badge: 'Подтверждён' }
+    ];
+    if (s.confirmed) J.push({ id: 'c', when: '15 янв, 02:00', title: 'Восход на Батуре', who: 'Tom Walker ×3 · EN · Семиньяк', badge: 'Подтверждён' });
+    var jobs = J.map(function (j) {
+      var d = !!s.done[j.id];
+      return { when: j.when, title: j.title, who: j.who, badge: d ? t.doneDone : j.badge, isDone: d,
+        badgeStyle: 'font-size: 12px; font-weight: 800; padding: 4px 8px; border-radius: 99px; ' + (d ? 'background: #EEF3EF; color: #45544F' : 'background: #E4F2EA; color: #1E7A4D'),
+        doneLabel: d ? t.doneDone : t.done,
+        doneStyle: 'flex: 1; height: 44px; border-radius: 12px; font-size: 14px; font-weight: 800; ' + (d ? 'border: 0; background: #EEF3EF; color: #5B6B66; cursor: default' : 'border: 0; background: #0B4F43; color: #FFFFFF'),
+        done: function () { var x = Object.assign({}, self.state.done); x[j.id] = true; self.setState({ done: x }); } };
+    });
+    var WD = ['вт', 'ср', 'чт', 'пт', 'сб', 'вс', 'пн'];
+    var sold = { 0: 4, 1: 9, 2: 12, 4: 10, 5: 3 };
+    var cal = [];
+    for (var i = 0; i < 12; i++) {
+      (function (i) {
+        var closed = !!s.closed[i];
+        var full = sold[i] === 12;
+        var note = closed ? t.closedL : full ? '12/12' : (sold[i] || 0) + '/12';
+        cal.push({ wd: WD[i % 7], day: String(12 + i), note: note,
+          toggle: function () { var c = Object.assign({}, self.state.closed); c[i] = !c[i]; self.setState({ closed: c }); },
+          style: 'height: 76px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; ' + (closed ? 'background: #EEF3EF; color: #5B6B66; border: 1px dashed #9DB5AC' : full ? 'background: #FBE9E1; color: #9E3F14; border: 1px solid #FBE9E1' : 'background: #FFFFFF; color: #13201C; border: 1px solid #D5DFDA') });
+      })(i);
+    }
+    var ON = [
+      ['Регистрация', 'Телефон и почта подтверждены', 1],
+      ['Карточки', '6 черновиков собраны из Instagram, вы проверили и сохранили', 1],
+      ['Документы', 'KTP и NIB приняты, лицензия туроператора на проверке', 0],
+      ['Выплаты', 'Счёт BCA подключён', 1],
+      ['Оферта', 'Принята 20 дек, версия 1.0', 1]
+    ];
+    var onb = ON.map(function (o) {
+      return { name: o[0], note: o[1], mark: o[2] ? '✓' : '…', dot: 'width: 32px; height: 32px; flex: 0 0 auto; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; ' + (o[2] ? 'background: #E4F2EA; color: #1E7A4D' : 'background: #FEF6E4; color: #6B4A06') };
+    });
+    var R = [t.r1, t.r2, t.r3];
+    var reasons = R.map(function (r, i) {
+      var act = s.reason === i;
+      return { name: r, pick: function () { self.setState({ reason: i }); }, style: 'min-height: 44px; padding: 0 14px; border-radius: 99px; font-size: 14px; font-weight: 700; ' + (act ? 'background: #0B4F43; color: #FFFFFF; border: 1px solid #0B4F43' : 'background: #FFFFFF; color: #13201C; border: 1px solid #D5DFDA') };
+    });
+    return {
+      t: t, tabs: tabs,
+      ruStyle: s.lang === 'ru' ? on : off, idStyle: s.lang === 'id' ? on : off,
+      setRu: function () { self.setState({ lang: 'ru' }); }, setId: function () { self.setState({ lang: 'id' }); },
+      isToday: s.tab === 'today', isCal: s.tab === 'cal', isPay: s.tab === 'pay', isOnb: s.tab === 'onb',
+      pending: s.pending, justConfirmed: s.confirmed,
+      confirm: function () { self.setState({ pending: false, confirmed: true }); },
+      askDecline: function () { self.setState({ sheet: 'decline' }); },
+      decline: function () { self.setState({ pending: false, sheet: null }); },
+      declineOpen: s.sheet === 'decline', closeAll: function () { self.setState({ sheet: null }); },
+      reasons: reasons, jobs: jobs, cal: cal, onb: onb,
+      instant: s.instant, toggleInstant: function () { self.setState({ instant: !self.state.instant }); }
+    };
+  }
+}
+</script>
+<script src="dc.js"></script>
+</body>
+</html>

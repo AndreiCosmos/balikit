@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BaliKit — каталог экскурсий (макет)</title>
+<style>body{margin:0;background:#EEF3EF;display:flex;justify-content:center;align-items:flex-start}</style>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;color:#13201C}
+a{color:#0B4F43;text-decoration:none}a:hover{color:#063A31}
+button{font-family:inherit;cursor:pointer}
+.hs{scrollbar-width:none}.hs::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #FFFFFF; display: flex; flex-direction: column">
+
+<!-- Шапка -->
+<header style="flex: 0 0 auto; padding: 10px 12px 8px; border-bottom: 1px solid #E3EAE6; background: #FFFFFF; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 8px">
+<a href="index.html" aria-label="На главную" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #13201C">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+</a>
+<label style="flex: 1; display: flex; align-items: center; gap: 8px; background: #F4F7F5; border-radius: 14px; padding: 0 12px; height: 44px; min-width: 0">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B6B66" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+<input type="text" aria-label="Поиск" value="{{t.query}}" style="flex: 1; border: 0; background: transparent; font: inherit; font-size: 15px; font-weight: 600; color: #13201C; outline: none; min-width: 0">
+</label>
+<button onClick="{{openLang}}" aria-label="Язык и валюта" style="height: 44px; padding: 0 12px; border: 1px solid #D5DFDA; background: #FFFFFF; border-radius: 99px; font-weight: 700; font-size: 13px; color: #13201C">{{langLabel}}</button>
+</div>
+<div class="hs" style="display: flex; gap: 8px; overflow-x: auto">
+<button onClick="{{openFilters}}" style="flex: 0 0 auto; height: 38px; padding: 0 14px; border-radius: 99px; border: 0; background: #0B4F43; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>{{t.filters}} · {{activeCount}}</button>
+<button onClick="{{openFilters}}" style="flex: 0 0 auto; height: 38px; padding: 0 14px; border-radius: 99px; border: 1px solid #D5DFDA; background: #FFFFFF; color: #13201C; font-size: 13px; font-weight: 600">12–19 янв</button>
+<button onClick="{{openFilters}}" style="flex: 0 0 auto; height: 38px; padding: 0 14px; border-radius: 99px; border: 1px solid #D5DFDA; background: #FFFFFF; color: #13201C; font-size: 13px; font-weight: 600">{{districtLabel}}</button>
+<button onClick="{{toggleFree}}" style="{{freeStyle}}">{{t.free}}</button>
+</div>
+</header>
+
+<!-- Строка результатов -->
+<div style="flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; gap: 8px">
+<span style="font-size: 14px; font-weight: 700">{{resultsLabel}}</span>
+<div role="group" aria-label="Вид" style="display: flex; background: #EEF3EF; border-radius: 99px; padding: 3px">
+<button onClick="{{showList}}" style="{{listStyle}}">{{t.list}}</button>
+<button onClick="{{showMap}}" style="{{mapStyle}}">{{t.map}}</button>
+</div>
+</div>
+
+<div id="top" class="hs" style="flex: 1; overflow-y: auto; padding: 0 16px 20px">
+
+<sc-if value="{{isMap}}" hint-placeholder-val="{{ false }}">
+<div style="position: relative; height: 560px; border-radius: 20px; overflow: hidden; background: #DCEEF0">
+<svg viewBox="0 0 358 560" width="358" height="560" role="img" aria-label="Карта: экскурсии по районам">
+<path d="M40 200 C70 120 170 90 250 120 C320 145 340 220 300 300 C270 360 220 420 150 430 C90 440 50 380 46 320 Z" fill="#F4F1E6" stroke="#CFC8AE" stroke-width="2"/>
+<path d="M120 340 C130 370 150 400 140 430 C125 440 105 420 108 392 Z" fill="#F4F1E6" stroke="#CFC8AE" stroke-width="2"/>
+<path d="M300 380 C320 370 345 385 338 410 C326 425 302 418 300 400 Z" fill="#F4F1E6" stroke="#CFC8AE" stroke-width="2"/>
+</svg>
+<sc-for list="{{pins}}" as="p" hint-placeholder-count="5">
+<button onClick="{{p.pick}}" style="{{p.style}}">{{p.price}}</button>
+</sc-for>
+<div style="position: absolute; left: 12px; right: 12px; bottom: 12px; background: #FFFFFF; border-radius: 16px; padding: 12px 14px; box-shadow: 0 10px 30px rgba(0,0,0,.15); display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; font-weight: 700; color: #5B6B66">{{pinSel.area}}</span>
+<span style="font-size: 15px; font-weight: 800">{{pinSel.title}}</span>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px">
+<span style="font-size: 14px; color: #45544F">★ {{pinSel.rating}} · {{pinSel.dur}}</span>
+<a href="tour.html" style="height: 40px; display: flex; align-items: center; padding: 0 16px; border-radius: 12px; background: #0B4F43; color: #FFFFFF; font-weight: 800; font-size: 14px">{{t.open}}</a>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isList}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+
+<a href="tour.html" style="display: flex; flex-direction: column; border-radius: 20px; border: 1px solid #E3EAE6; overflow: hidden; color: #13201C">
+<div style="position: relative">
+<div data-picture-slot style="width: 100%; aspect-ratio: 16 / 9; background: #D7E4DF; display: flex; align-items: center; justify-content: center; color: #45544F; font-size: 14px; font-weight: 600">Фото: вулкан Батур</div>
+<span style="position: absolute; left: 10px; top: 10px; padding: 5px 10px; border-radius: 99px; background: #FFFFFF; color: #0B4F43; font-size: 12px; font-weight: 800; display: flex; align-items: center; gap: 4px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>{{t.licensed}}</span>
+</div>
+<div style="padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 700; color: #5B6B66">Кинтамани · {{t.pickup}}</span>
+<span style="font-size: 16px; font-weight: 800; line-height: 1.3">{{t.c1}}</span>
+<span style="font-size: 13px; color: #45544F">★ 4,9 (312) · 9 {{t.h}} · {{t.ruGuide}}</span>
+<div style="display: flex; align-items: flex-end; justify-content: space-between; margin-top: 4px">
+<span style="font-size: 13px; font-weight: 700; color: #1E7A4D">{{t.freeCancel}}</span>
+<span style="display: flex; flex-direction: column; align-items: flex-end"><span style="font-size: 12px; color: #5B6B66">{{t.from}}</span><span style="font-size: 18px; font-weight: 800">{{p1}}</span></span>
+</div>
+</div>
+</a>
+
+<a href="tour.html" style="display: flex; flex-direction: column; border-radius: 20px; border: 1px solid #E3EAE6; overflow: hidden; color: #13201C">
+<div style="position: relative">
+<div data-picture-slot style="width: 100%; aspect-ratio: 16 / 9; background: #CFE0DA; display: flex; align-items: center; justify-content: center; color: #45544F; font-size: 14px; font-weight: 600">Фото: Нуса-Пенида</div>
+<span style="position: absolute; left: 10px; top: 10px; padding: 5px 10px; border-radius: 99px; background: #FFFFFF; color: #0B4F43; font-size: 12px; font-weight: 800">{{t.licensed}}</span>
+</div>
+<div style="padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 700; color: #5B6B66">Нуса-Пенида · {{t.boatIncl}}</span>
+<span style="font-size: 16px; font-weight: 800; line-height: 1.3">{{t.c2}}</span>
+<span style="font-size: 13px; color: #45544F">★ 4,7 (204) · 11 {{t.h}} · EN</span>
+<div style="display: flex; align-items: flex-end; justify-content: space-between; margin-top: 4px">
+<span style="font-size: 13px; font-weight: 700; color: #45544F">{{t.cancel72}}</span>
+<span style="display: flex; flex-direction: column; align-items: flex-end"><span style="font-size: 12px; color: #5B6B66">{{t.from}}</span><span style="font-size: 18px; font-weight: 800">{{p2}}</span></span>
+</div>
+</div>
+</a>
+
+<a href="tour.html" style="display: flex; flex-direction: column; border-radius: 20px; border: 1px solid #E3EAE6; overflow: hidden; color: #13201C">
+<div data-picture-slot style="width: 100%; aspect-ratio: 16 / 9; background: #D7E4DF; display: flex; align-items: center; justify-content: center; color: #45544F; font-size: 14px; font-weight: 600">Фото: рисовые террасы</div>
+<div style="padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 700; color: #5B6B66">Убуд · {{t.pickup}}</span>
+<span style="font-size: 16px; font-weight: 800; line-height: 1.3">{{t.c3}}</span>
+<span style="font-size: 13px; color: #45544F">★ 4,8 (98) · 8 {{t.h}} · {{t.ruGuide}}</span>
+<div style="display: flex; align-items: flex-end; justify-content: space-between; margin-top: 4px">
+<span style="font-size: 13px; font-weight: 700; color: #1E7A4D">{{t.freeCancel}}</span>
+<span style="display: flex; flex-direction: column; align-items: flex-end"><span style="font-size: 12px; color: #5B6B66">{{t.from}}</span><span style="font-size: 18px; font-weight: 800">{{p3}}</span></span>
+</div>
+</div>
+</a>
+
+<p style="margin: 4px 0 0; font-size: 13px; color: #5B6B66; text-align: center">{{t.priceNote}}</p>
+</div>
+</sc-if>
+</div>
+
+<!-- Нижнее меню -->
+<nav aria-label="Нижнее меню" style="flex: 0 0 auto; height: 64px; border-top: 1px solid #E3EAE6; background: #FFFFFF; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
+<a href="index.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #5B6B66; font-size: 11px; font-weight: 700"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>{{t.home}}</a>
+<a href="#top" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #0B4F43; font-size: 11px; font-weight: 800"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>{{t.search}}</a>
+<a href="checkout.html" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #5B6B66; font-size: 11px; font-weight: 700"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2.4 11h11L21 8H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>{{t.cart}}<span style="position: absolute; top: 6px; left: 50%; margin-left: 6px; min-width: 18px; height: 18px; border-radius: 9px; background: #C2531F; color: #FFFFFF; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center">2</span></a>
+<a href="account.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #5B6B66; font-size: 11px; font-weight: 700"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>{{t.trip}}</a>
+<a href="#top" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #9E3F14; font-size: 11px; font-weight: 800"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>{{t.help}}</a>
+</nav>
+
+<!-- Шторка фильтров -->
+<sc-if value="{{filtersOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(19,32,28,.45); display: flex; flex-direction: column; justify-content: flex-end">
+<button onClick="{{closeSheets}}" aria-label="Закрыть" style="flex: 1; border: 0; background: transparent"></button>
+<div style="background: #FFFFFF; border-radius: 24px 24px 0 0; padding: 10px 16px 16px; display: flex; flex-direction: column; gap: 16px; max-height: 640px; overflow-y: auto">
+<div style="width: 40px; height: 5px; border-radius: 3px; background: #D5DFDA; align-self: center"></div>
+<div style="display: flex; align-items: center; justify-content: space-between"><span style="font-size: 20px; font-weight: 800">{{t.filters}}</span><button onClick="{{resetFilters}}" style="height: 44px; border: 0; background: transparent; color: #0B4F43; font-weight: 700; font-size: 14px">{{t.reset}}</button></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; font-weight: 800">{{t.district}}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{districts}}" as="d" hint-placeholder-count="5"><button onClick="{{d.pick}}" style="{{d.style}}">{{d.name}}</button></sc-for></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; font-weight: 800">{{t.duration}}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{durations}}" as="d" hint-placeholder-count="3"><button onClick="{{d.pick}}" style="{{d.style}}">{{d.name}}</button></sc-for></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; font-weight: 800">{{t.guideLang}}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{langs}}" as="d" hint-placeholder-count="3"><button onClick="{{d.pick}}" style="{{d.style}}">{{d.name}}</button></sc-for></div></div>
+<label style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; font-size: 15px; font-weight: 600">{{t.freeLong}}<input type="checkbox" checked="{{free}}" onChange="{{toggleFree}}" style="width: 22px; height: 22px; accent-color: #0B4F43"></label>
+<label style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; font-size: 15px; font-weight: 600">{{t.instant}}<input type="checkbox" checked="{{instant}}" onChange="{{toggleInstant}}" style="width: 22px; height: 22px; accent-color: #0B4F43"></label>
+<button onClick="{{closeSheets}}" style="height: 54px; border: 0; border-radius: 14px; background: #C2531F; color: #FFFFFF; font-size: 16px; font-weight: 800">{{showLabel}}</button>
+</div>
+</div>
+</sc-if>
+
+<!-- Шторка языка и валюты -->
+<sc-if value="{{langOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(19,32,28,.45); display: flex; flex-direction: column; justify-content: flex-end">
+<button onClick="{{closeSheets}}" aria-label="Закрыть" style="flex: 1; border: 0; background: transparent"></button>
+<div style="background: #FFFFFF; border-radius: 24px 24px 0 0; padding: 10px 16px 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="width: 40px; height: 5px; border-radius: 3px; background: #D5DFDA; align-self: center"></div>
+<span style="font-size: 20px; font-weight: 800">{{t.langCur}}</span>
+<span style="font-size: 14px; font-weight: 800">{{t.language}}</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{langOpts}}" as="l" hint-placeholder-count="6"><button onClick="{{l.pick}}" disabled="{{l.disabled}}" style="{{l.style}}">{{l.name}}</button></sc-for></div>
+<span style="font-size: 14px; font-weight: 800">{{t.currency}}</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><sc-for list="{{curOpts}}" as="c" hint-placeholder-count="5"><button onClick="{{c.pick}}" style="{{c.style}}">{{c.name}}</button></sc-for></div>
+<p style="margin: 0; font-size: 13px; color: #5B6B66; line-height: 1.45">{{t.idrNote}}</p>
+<button onClick="{{closeSheets}}" style="height: 52px; border: 0; border-radius: 14px; background: #0B4F43; color: #FFFFFF; font-size: 16px; font-weight: 800">{{t.done}}</button>
+</div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/dc-logic">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { lang: 'ru', cur: 'USD', view: 'list', sheet: null, district: 'all', dur: 'any', glang: 'ru', free: true, instant: false, pin: 0 };
+  }
+  renderVals() {
+    var s = this.state;
+    var self = this;
+    var T = {
+      ru: { query: 'Экскурсии', filters: 'Фильтры', free: 'Бесплатная отмена', list: 'Список', map: 'Карта', open: 'Открыть', licensed: 'Лицензия проверена', pickup: 'трансфер из отеля', boatIncl: 'лодка включена', h: 'ч', ruGuide: 'гид на русском', freeCancel: 'Отмена бесплатно за 24 ч', cancel72: 'Отмена бесплатно за 72 ч', from: 'от, за человека', c1: 'Восход на вулкане Батур с завтраком', c2: 'Западная Нуса-Пенида на один день', c3: 'Рисовые террасы, водопад и храм воды', priceNote: 'Цены, рейтинги и курс — примеры для макета', home: 'Главная', search: 'Поиск', cart: 'Корзина', trip: 'Поездка', help: 'Помощь', reset: 'Сбросить', district: 'Район', duration: 'Длительность', guideLang: 'Язык гида', freeLong: 'Только с бесплатной отменой', instant: 'Мгновенное подтверждение', langCur: 'Язык и валюта', language: 'Язык', currency: 'Валюта', idrNote: 'Списание всегда в рупиях (IDR). Цена в вашей валюте — по курсу дня.', done: 'Готово', all: 'Все районы', found: 'Найдено', show: 'Показать', soon: 'скоро' },
+      en: { query: 'Tours', filters: 'Filters', free: 'Free cancellation', list: 'List', map: 'Map', open: 'Open', licensed: 'Licence verified', pickup: 'hotel pickup', boatIncl: 'boat included', h: 'h', ruGuide: 'Russian-speaking guide', freeCancel: 'Free cancellation up to 24 h', cancel72: 'Free cancellation up to 72 h', from: 'from, per person', c1: 'Mount Batur sunrise trek with breakfast', c2: 'West Nusa Penida day trip', c3: 'Rice terraces, waterfall and water temple', priceNote: 'Prices, ratings and rates are mockup examples', home: 'Home', search: 'Search', cart: 'Cart', trip: 'My trip', help: 'Help', reset: 'Reset', district: 'Area', duration: 'Duration', guideLang: 'Guide language', freeLong: 'Free cancellation only', instant: 'Instant confirmation', langCur: 'Language & currency', language: 'Language', currency: 'Currency', idrNote: 'You are always charged in rupiah (IDR). Prices in your currency use today\u2019s rate.', done: 'Done', all: 'All areas', found: 'Found', show: 'Show', soon: 'soon' }
+    };
+    var t = T[s.lang];
+    var rate = { USD: 16000, EUR: 17500, AUD: 10500, RUB: 200, IDR: 1 };
+    function money(idr) {
+      var v = idr / rate[s.cur];
+      var n = Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+      if (s.cur === 'USD') return '$' + n;
+      if (s.cur === 'EUR') return '\u20ac' + n;
+      if (s.cur === 'AUD') return 'A$' + n;
+      if (s.cur === 'RUB') return n + '\u00a0\u20bd';
+      return 'Rp\u00a0' + n;
+    }
+    function chip(act) {
+      return 'min-height: 44px; padding: 0 16px; border-radius: 99px; font-size: 14px; font-weight: 700; ' + (act ? 'background: #0B4F43; color: #FFFFFF; border: 1px solid #0B4F43' : 'background: #FFFFFF; color: #13201C; border: 1px solid #D5DFDA');
+    }
+    var DIST = [['all', t.all], ['ubud', 'Убуд'], ['canggu', 'Чангу'], ['uluwatu', 'Улувату'], ['kintamani', 'Кинтамани'], ['penida', 'Нуса-Пенида']];
+    var districts = DIST.map(function (d) { return { name: d[1], style: chip(s.district === d[0]), pick: function () { self.setState({ district: d[0] }); } }; });
+    var DUR = [['any', s.lang === 'ru' ? 'Любая' : 'Any'], ['half', s.lang === 'ru' ? 'До 4 ч' : 'Up to 4 h'], ['day', s.lang === 'ru' ? 'Весь день' : 'Full day']];
+    var durations = DUR.map(function (d) { return { name: d[1], style: chip(s.dur === d[0]), pick: function () { self.setState({ dur: d[0] }); } }; });
+    var GL = [['ru', 'Русский'], ['en', 'English'], ['any', s.lang === 'ru' ? 'Любой' : 'Any']];
+    var langs = GL.map(function (d) { return { name: d[1], style: chip(s.glang === d[0]), pick: function () { self.setState({ glang: d[0] }); } }; });
+    var count = 64;
+    if (s.district !== 'all') count = Math.round(count * 0.3);
+    if (s.dur !== 'any') count = Math.round(count * 0.55);
+    if (s.glang === 'ru') count = Math.round(count * 0.6);
+    if (s.free) count = Math.round(count * 0.8);
+    if (s.instant) count = Math.round(count * 0.7);
+    count = Math.max(count, 3);
+    var active = (s.district !== 'all' ? 1 : 0) + (s.dur !== 'any' ? 1 : 0) + (s.glang !== 'any' ? 1 : 0) + (s.free ? 1 : 0) + (s.instant ? 1 : 0);
+    var distName = DIST.filter(function (d) { return d[0] === s.district; })[0][1];
+    var LO = [['ru', 'Русский', false], ['en', 'English', false], ['id', 'Bahasa · ' + t.soon, true], ['zh', '中文 · ' + t.soon, true], ['ko', '한국어 · ' + t.soon, true], ['fr', 'Français · ' + t.soon, true]];
+    var langOpts = LO.map(function (l) { return { name: l[1], disabled: l[2], style: chip(s.lang === l[0]) + (l[2] ? '; color: #5B6B66; background: #F4F7F5; border-color: #F4F7F5; cursor: default' : ''), pick: function () { if (!l[2]) self.setState({ lang: l[0] }); } }; });
+    var curOpts = ['USD', 'EUR', 'AUD', 'RUB', 'IDR'].map(function (c) { return { name: c, style: chip(s.cur === c), pick: function () { self.setState({ cur: c }); } }; });
+    var on = 'height: 34px; padding: 0 14px; border: 0; border-radius: 99px; background: #0B4F43; color: #FFFFFF; font-weight: 800; font-size: 13px';
+    var off = 'height: 34px; padding: 0 14px; border: 0; border-radius: 99px; background: transparent; color: #45544F; font-weight: 700; font-size: 13px';
+    var PINS = [
+      { x: 214, y: 118, area: 'Кинтамани', title: t.c1, rating: '4,9', dur: '9 ' + t.h, idr: 850000 },
+      { x: 300, y: 395, area: 'Нуса-Пенида', title: t.c2, rating: '4,7', dur: '11 ' + t.h, idr: 1250000 },
+      { x: 170, y: 210, area: 'Убуд', title: t.c3, rating: '4,8', dur: '8 ' + t.h, idr: 700000 },
+      { x: 96, y: 300, area: 'Чангу', title: s.lang === 'ru' ? 'Урок сёрфинга для новичков' : 'Beginner surf lesson', rating: '4,8', dur: '2 ' + t.h, idr: 450000 },
+      { x: 128, y: 400, area: 'Улувату', title: s.lang === 'ru' ? 'Закат и танец кечак у храма' : 'Sunset and kecak dance at the temple', rating: '4,6', dur: '5 ' + t.h, idr: 550000 }
+    ];
+    var pins = PINS.map(function (p, i) {
+      var act = s.pin === i;
+      return { price: money(p.idr), pick: function () { self.setState({ pin: i }); }, style: 'position: absolute; left: ' + (p.x - 34) + 'px; top: ' + (p.y - 18) + 'px; min-width: 68px; height: 36px; padding: 0 10px; border-radius: 99px; font-size: 13px; font-weight: 800; box-shadow: 0 4px 12px rgba(0,0,0,.18); ' + (act ? 'background: #C2531F; color: #FFFFFF; border: 2px solid #FFFFFF' : 'background: #FFFFFF; color: #13201C; border: 2px solid #FFFFFF') };
+    });
+    var ps = PINS[s.pin];
+    return {
+      t: t,
+      langLabel: s.lang.toUpperCase() + ' · ' + s.cur,
+      activeCount: active,
+      districtLabel: distName,
+      freeStyle: 'flex: 0 0 auto; height: 38px; padding: 0 14px; border-radius: 99px; font-size: 13px; font-weight: 700; ' + (s.free ? 'background: #E4F2EA; color: #1E7A4D; border: 1px solid #1E7A4D' : 'background: #FFFFFF; color: #13201C; border: 1px solid #D5DFDA'),
+      resultsLabel: t.found + ': ' + count,
+      showLabel: t.show + ' ' + count,
+      isMap: s.view === 'map',
+      isList: s.view === 'list',
+      listStyle: s.view === 'list' ? on : off,
+      mapStyle: s.view === 'map' ? on : off,
+      showList: function () { self.setState({ view: 'list' }); },
+      showMap: function () { self.setState({ view: 'map' }); },
+      p1: money(850000), p2: money(1250000), p3: money(700000),
+      pins: pins,
+      pinSel: { area: ps.area, title: ps.title, rating: ps.rating, dur: ps.dur },
+      districts: districts, durations: durations, langs: langs, langOpts: langOpts, curOpts: curOpts,
+      free: s.free, instant: s.instant,
+      filtersOpen: s.sheet === 'filters',
+      langOpen: s.sheet === 'lang',
+      openFilters: function () { self.setState({ sheet: 'filters' }); },
+      openLang: function () { self.setState({ sheet: 'lang' }); },
+      closeSheets: function () { self.setState({ sheet: null }); },
+      toggleFree: function () { self.setState({ free: !self.state.free }); },
+      toggleInstant: function () { self.setState({ instant: !self.state.instant }); },
+      resetFilters: function () { self.setState({ district: 'all', dur: 'any', glang: 'any', free: false, instant: false }); }
+    };
+  }
+}
+</script>
+<script src="dc.js"></script>
+</body>
+</html>
