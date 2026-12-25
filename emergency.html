@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BaliKit — экстренная помощь (макет)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="appbar">
+    <a class="ab-back" href="services.html" aria-label="К услугам">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>
+    </a>
+    <span class="ab-title">Экстренная помощь</span>
+    <div class="ab-right"><button class="ab-chip">RU</button></div>
+  </header>
+
+  <div class="main hs">
+
+    <div class="shero" style="background:#9E3F14">
+      <svg class="ico" width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.2" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 16v.5"/></svg>
+      <h1>Если нужна срочная помощь</h1>
+      <p>Сохраните этот экран. Здесь будут номера служб и ваша страховка под рукой.</p>
+    </div>
+
+    <div class="note warn">Это макет: номера ниже — заглушки и показаны как пример структуры. Перед запуском сюда внесут официальные телефоны служб и консульств.</div>
+
+    <div class="stack">
+      <div class="card pad rowb">
+        <div><div class="meta">ПОЛИЦИЯ</div><div class="title">Общий вызов</div></div>
+        <div style="text-align:right"><div class="price" style="color:#9E3F14">— — —</div><div class="meta">пример</div></div>
+      </div>
+      <div class="card pad rowb">
+        <div><div class="meta">СКОРАЯ ПОМОЩЬ</div><div class="title">Медицинская служба</div></div>
+        <div style="text-align:right"><div class="price" style="color:#9E3F14">— — —</div><div class="meta">пример</div></div>
+      </div>
+      <div class="card pad rowb">
+        <div><div class="meta">ПОЖАРНАЯ / СПАСАТЕЛИ</div><div class="title">Служба спасения</div></div>
+        <div style="text-align:right"><div class="price" style="color:#9E3F14">— — —</div><div class="meta">пример</div></div>
+      </div>
+      <div class="card pad rowb">
+        <div><div class="meta">ТУРИСТИЧЕСКАЯ ПОЛИЦИЯ</div><div class="title">Помощь иностранцам</div></div>
+        <div style="text-align:right"><div class="price" style="color:#9E3F14">— — —</div><div class="meta">пример</div></div>
+      </div>
+    </div>
+
+    <div>
+      <h2 class="h2">Консульская помощь</h2>
+      <p class="sub">Потеря паспорта, происшествия, связь с родными</p>
+    </div>
+    <div class="card pad rowb">
+      <div><div class="meta">КОНСУЛЬСТВО / ПОСОЛЬСТВО</div><div class="title">Горячая линия для граждан</div></div>
+      <div style="text-align:right"><div class="price" style="color:#9E3F14">— — —</div><div class="meta">пример</div></div>
+    </div>
+
+    <div class="card pad stack" style="gap:10px;border-color:#0B4F43;border-width:2px">
+      <span class="title">Поддержка BaliKit 24/7</span>
+      <p class="sub">Поможем вызвать помощь, объясним на русском, свяжемся со страховой по вашему полису.</p>
+      <div class="rowb">
+        <div><div class="meta">ЧАТ И ЗВОНОК</div><div class="title">Круглосуточно</div></div>
+        <a class="btn primary sm" href="account.html">Открыть чат</a>
+      </div>
+    </div>
+
+    <div class="card pad stack" style="gap:8px">
+      <span class="title">Что сделать в первую очередь</span>
+      <ul class="feat">
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B4F43" stroke-width="2.4"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg>Откройте <a href="insurance.html">свой полис</a> — номер ассистанса там.</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B4F43" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>Сообщите точное место: район, ориентир, название отеля.</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B4F43" stroke-width="2.4"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 7h6"/></svg>Держите телефон заряженным — пригодится <a href="esim.html">запасной интернет</a>.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <nav class="bottomnav" aria-label="Нижнее меню">
+    <a href="index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Главная</a>
+    <a href="catalog.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.2 5.3-5.3 2.2 2.2-5.3z"/></svg>Экскурсии</a>
+    <a class="on" href="services.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg>Услуги</a>
+    <a href="account.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Поездка</a>
+    <a class="help" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Помощь</a>
+  </nav>
+
+</div>
+</body>
+</html>

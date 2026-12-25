@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BaliKit — трансфер (макет)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="appbar">
+    <a class="ab-back" href="services.html" aria-label="К услугам">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>
+    </a>
+    <span class="ab-title">Трансфер</span>
+    <div class="ab-right"><button class="ab-chip">RU · USD</button></div>
+  </header>
+
+  <div class="main hs">
+
+    <div class="shero">
+      <h1>Машина к вашему рейсу</h1>
+      <p>Водитель встретит с табличкой в аэропорту и довезёт до отеля. Фиксированная цена, оплата заранее.</p>
+    </div>
+
+    <div class="card pad stack" style="gap:10px">
+      <div class="rowb"><span class="meta">ОТКУДА</span></div>
+      <div class="title">Аэропорт Денпасар (DPS)</div>
+      <hr class="divider">
+      <div class="rowb"><span class="meta">КУДА</span></div>
+      <div class="title">Чангу · отель</div>
+      <hr class="divider">
+      <div class="rowb">
+        <div><div class="meta">РЕЙС / ВРЕМЯ</div><div class="title">QZ-538 · 21:40</div></div>
+        <div style="text-align:right"><div class="meta">ПАССАЖИРЫ</div><div class="title">2 + багаж</div></div>
+      </div>
+    </div>
+
+    <div class="note">Цены и время в пути — примеры. Дорога зависит от района и трафика.</div>
+
+    <div class="stack">
+      <div class="card pad stack" style="gap:10px">
+        <div class="rowb">
+          <span class="title">Эконом · седан</span>
+          <div style="text-align:right"><div class="price">$12</div></div>
+        </div>
+        <ul class="feat">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E7A4D" stroke-width="2.6"><path d="M5 12l5 5 9-10"/></svg>До 3 пассажиров, 2 чемодана</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E7A4D" stroke-width="2.6"><path d="M5 12l5 5 9-10"/></svg>Встреча с табличкой</li>
+        </ul>
+        <a class="btn ghost" href="checkout.html">Выбрать эконом</a>
+      </div>
+
+      <div class="card pad stack" style="gap:10px;border-color:#0B4F43;border-width:2px">
+        <div class="rowb">
+          <span class="title">Комфорт · кроссовер <span class="badge gold">популярно</span></span>
+          <div style="text-align:right"><div class="price">$18</div></div>
+        </div>
+        <ul class="feat">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E7A4D" stroke-width="2.6"><path d="M5 12l5 5 9-10"/></svg>До 4 пассажиров, 3 чемодана</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E7A4D" stroke-width="2.6"><path d="M5 12l5 5 9-10"/></svg>Детское кресло по запросу</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E7A4D" stroke-width="2.6"><path d="M5 12l5 5 9-10"/></svg>Вода и Wi-Fi в машине</li>
+        </ul>
+        <a class="btn primary" href="checkout.html">Выбрать комфорт</a>
+      </div>
+
+      <div class="card pad stack" style="gap:10px">
+        <div class="rowb">
+          <span class="title">Минивэн</span>
+          <div style="text-align:right"><div class="price">$26</div></div>
+        </div>
+        <ul class="feat">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E7A4D" stroke-width="2.6"><path d="M5 12l5 5 9-10"/></svg>До 6 пассажиров, много багажа</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E7A4D" stroke-width="2.6"><path d="M5 12l5 5 9-10"/></svg>Сёрфборды — бесплатно</li>
+        </ul>
+        <a class="btn ghost" href="checkout.html">Выбрать минивэн</a>
+      </div>
+    </div>
+
+    <div class="card pad stack" style="gap:8px">
+      <span class="title">Как проходит встреча</span>
+      <ul class="feat">
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B4F43" stroke-width="2.4"><path d="M4 20c2-4 6-6 8-6s6 2 8 6"/><circle cx="12" cy="8" r="4"/></svg>Водитель ждёт у выхода с вашим именем.</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B4F43" stroke-width="2.4"><path d="M12 3C8 3 5 6 5 10c0 5 7 11 7 11s7-6 7-11c0-4-3-7-7-7z"/><circle cx="12" cy="10" r="2.4"/></svg>Если рейс задержат — подстроимся по номеру рейса.</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B4F43" stroke-width="2.4"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 7h6"/></svg>Данные водителя придут в раздел «Поездка».</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <nav class="bottomnav" aria-label="Нижнее меню">
+    <a href="index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Главная</a>
+    <a href="catalog.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.2 5.3-5.3 2.2 2.2-5.3z"/></svg>Экскурсии</a>
+    <a class="on" href="services.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg>Услуги</a>
+    <a href="account.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Поездка</a>
+    <a class="help" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Помощь</a>
+  </nav>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BaliKit — паромы и fast boat (макет)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="appbar">
+    <a class="ab-back" href="services.html" aria-label="К услугам">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>
+    </a>
+    <span class="ab-title">Паромы и fast boat</span>
+    <div class="ab-right"><button class="ab-chip">RU · USD</button></div>
+  </header>
+
+  <div class="main hs">
+
+    <div class="shero">
+      <h1>Билеты на острова</h1>
+      <p>Быстрые катера и паромы до Нуса-Пениды, Гили и Ломбока. Электронный билет, трансфер от отеля — по желанию.</p>
+    </div>
+
+    <div class="chiprow hs" role="group" aria-label="Направление">
+      <button class="chip on">Нуса-Пенида</button>
+      <button class="chip">Гили</button>
+      <button class="chip">Ломбок</button>
+      <button class="chip">Нуса-Лембонган</button>
+    </div>
+
+    <div class="card pad rowb">
+      <div>
+        <div class="meta">ОТКУДА → КУДА</div>
+        <div class="title">Санур → Нуса-Пенида</div>
+      </div>
+      <div style="text-align:right">
+        <div class="meta">ДАТА</div>
+        <div class="title">14 янв</div>
+      </div>
+    </div>
+
+    <div class="note">Расписание, время в пути и цены — примеры для макета. Море и погода могут менять рейсы.</div>
+
+    <div class="stack">
+
+      <div class="card pad stack" style="gap:10px">
+        <div class="rowb">
+          <span class="badge">Популярный рейс</span>
+          <span class="meta">~30 мин в пути</span>
+        </div>
+        <div class="title">Ocean Blue Fast Cruise</div>
+        <div class="rowb">
+          <div>
+            <div style="font-size:15px;font-weight:800">08:30 · Санур</div>
+            <div class="meta">→ 09:00 · Toya Pakeh</div>
+          </div>
+          <div style="text-align:right"><div class="price">$19 <small>в одну сторону</small></div></div>
+        </div>
+        <ul class="feat">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E7A4D" stroke-width="2.6"><path d="M5 12l5 5 9-10"/></svg>Электронный билет, посадка по QR</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E7A4D" stroke-width="2.6"><path d="M5 12l5 5 9-10"/></svg>Багаж 20 кг включён</li>
+        </ul>
+        <a class="btn primary" href="checkout.html">Выбрать рейс</a>
+      </div>
+
+      <div class="card pad stack" style="gap:10px">
+        <div class="rowb">
+          <span class="badge gold">Трансфер включён</span>
+          <span class="meta">~35 мин в пути</span>
+        </div>
+        <div class="title">Island Hopper Express</div>
+        <div class="rowb">
+          <div>
+            <div style="font-size:15px;font-weight:800">10:15 · Санур</div>
+            <div class="meta">→ 10:50 · Banjar Nyuh</div>
+          </div>
+          <div style="text-align:right"><div class="price">$26 <small>в одну сторону</small></div></div>
+        </div>
+        <ul class="feat">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E7A4D" stroke-width="2.6"><path d="M5 12l5 5 9-10"/></svg>Забор из отеля в Чангу/Семиньяке</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E7A4D" stroke-width="2.6"><path d="M5 12l5 5 9-10"/></svg>Бесплатная отмена за 48 ч</li>
+        </ul>
+        <a class="btn primary" href="checkout.html">Выбрать рейс</a>
+      </div>
+
+      <div class="card pad stack" style="gap:10px">
+        <div class="rowb">
+          <span class="meta">16:00 · обратный рейс</span>
+          <span class="meta">~30 мин</span>
+        </div>
+        <div class="title">Ocean Blue · назад в Санур</div>
+        <div class="rowb">
+          <span class="sub">Можно взять билет туда-обратно и сэкономить</span>
+          <div style="text-align:right"><div class="price">$34 <small>туда-обратно</small></div></div>
+        </div>
+        <a class="btn ghost" href="checkout.html">Добавить обратный</a>
+      </div>
+
+    </div>
+
+    <div class="card pad stack" style="gap:8px">
+      <span class="title">Как это работает</span>
+      <ul class="feat">
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B4F43" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Приезжайте за 30 минут до отправления.</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B4F43" stroke-width="2.4"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 7h6"/></svg>Билет и место сбора придут в раздел «Поездка».</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B4F43" stroke-width="2.4"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg>Советуем оформить <a href="insurance.html">страховку</a> на воду.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <nav class="bottomnav" aria-label="Нижнее меню">
+    <a href="index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Главная</a>
+    <a href="catalog.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.2 5.3-5.3 2.2 2.2-5.3z"/></svg>Экскурсии</a>
+    <a class="on" href="services.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg>Услуги</a>
+    <a href="account.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Поездка</a>
+    <a class="help" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Помощь</a>
+  </nav>
+
+</div>
+</body>
+</html>

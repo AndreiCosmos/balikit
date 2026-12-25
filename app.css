@@ -1,0 +1,118 @@
+/* BaliKit — общие стили для страниц-услуг (макет). Существующие экраны не используют этот файл. */
+:root{
+  --teal:#0B4F43; --teal-d:#063A31; --ink:#13201C; --ink2:#45544F; --muted:#5B6B66;
+  --bg:#EEF3EF; --line:#E3EAE6; --line2:#D5DFDA; --gold:#F2B544; --orange:#C2531F;
+  --green:#1E7A4D; --field:#F4F7F5; --soft:#DCEEF0; --white:#fff;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color:var(--ink); background:var(--bg);
+  display:flex; justify-content:center; align-items:flex-start;
+}
+a{color:var(--teal); text-decoration:none}
+a:hover{color:var(--teal-d)}
+button{font-family:inherit; cursor:pointer}
+.hs{scrollbar-width:none}
+.hs::-webkit-scrollbar{display:none}
+
+/* Оболочка «телефон» */
+.app{
+  width:min(440px,100vw); min-height:100dvh;
+  background:var(--white); position:relative; overflow:hidden;
+  display:flex; flex-direction:column;
+}
+@media (min-width:460px){
+  body{padding:24px 0}
+  .app{min-height:auto; height:min(900px,calc(100dvh - 48px)); border-radius:30px;
+    box-shadow:0 18px 44px rgba(11,79,67,.16); border:1px solid var(--line2)}
+}
+
+/* Верхняя панель */
+.appbar{
+  flex:0 0 auto; display:flex; align-items:center; gap:8px;
+  padding:10px 10px 10px 6px; border-bottom:1px solid var(--line); background:var(--white);
+  position:sticky; top:0; z-index:5;
+}
+.appbar .ab-back{width:44px; height:44px; display:flex; align-items:center; justify-content:center; color:var(--ink); border-radius:12px}
+.appbar .ab-back:hover{background:var(--field)}
+.appbar .ab-title{font-weight:800; font-size:18px; letter-spacing:-.01em}
+.appbar .ab-right{margin-left:auto; display:flex; align-items:center; gap:6px}
+.appbar .ab-chip{height:38px; padding:0 12px; border:1px solid var(--line2); background:var(--white);
+  border-radius:99px; font-weight:700; font-size:13px; color:var(--ink); display:flex; align-items:center; gap:6px}
+
+/* Прокручиваемая область */
+.main{flex:1; overflow-y:auto; padding:16px 16px 22px; display:flex; flex-direction:column; gap:16px}
+
+/* Герой услуги */
+.shero{border-radius:20px; padding:20px; color:#fff; background:var(--teal); position:relative; overflow:hidden}
+.shero h1{margin:0 0 6px; font-size:24px; line-height:1.15; letter-spacing:-.02em}
+.shero p{margin:0; font-size:14px; line-height:1.5; color:#D9EEE8; max-width:34ch}
+.shero .ico{position:absolute; right:-10px; top:-10px; opacity:.5}
+
+/* Плашка-дисклеймер */
+.note{background:var(--soft); border-radius:14px; padding:11px 14px; font-size:13px; line-height:1.5; color:#17413A}
+.note.warn{background:#FBEFD9; color:#6B4E12}
+
+/* Карточки */
+.card{border:1px solid var(--line); border-radius:18px; background:var(--white); overflow:hidden}
+.card.pad{padding:14px 16px}
+.stack{display:flex; flex-direction:column; gap:14px}
+.photo{width:100%; aspect-ratio:16/9; background:#D7E4DF; display:flex; align-items:center; justify-content:center;
+  color:var(--ink2); font-size:14px; font-weight:600}
+.photo.alt{background:#CFE0DA}
+
+/* Типографика и мелочи */
+.h2{margin:4px 0 0; font-size:19px; font-weight:800; letter-spacing:-.01em}
+.sub{margin:0; color:var(--muted); font-size:13px; line-height:1.5}
+.muted{color:var(--muted)}
+.meta{font-size:12px; font-weight:700; color:var(--muted)}
+.title{font-size:16px; font-weight:800; line-height:1.3}
+.price{font-size:18px; font-weight:800}
+.price small{font-size:12px; font-weight:600; color:var(--muted); display:block}
+.rowb{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.divider{height:1px; background:var(--line); border:0; margin:2px 0}
+
+/* Бейджи / чипы */
+.badge{display:inline-flex; align-items:center; gap:4px; padding:5px 10px; border-radius:99px;
+  background:#E4F2EA; color:var(--green); font-size:12px; font-weight:800}
+.badge.gold{background:#FBEFD9; color:#8A6410}
+.badge.soon{background:var(--field); color:var(--muted)}
+.chiprow{display:flex; gap:8px; overflow-x:auto; padding-bottom:2px}
+.chip{flex:0 0 auto; min-height:38px; padding:0 14px; border-radius:99px; border:1px solid var(--line2);
+  background:var(--white); color:var(--ink); font-size:13px; font-weight:700; display:flex; align-items:center}
+.chip.on{background:var(--teal); color:#fff; border-color:var(--teal)}
+
+/* Кнопки */
+.btn{display:flex; align-items:center; justify-content:center; gap:8px; min-height:50px; padding:0 18px;
+  border:0; border-radius:14px; font-size:15px; font-weight:800; width:100%}
+.btn.primary{background:var(--teal); color:#fff}
+.btn.accent{background:var(--orange); color:#fff}
+.btn.ghost{background:var(--white); color:var(--ink); border:1px solid var(--line2)}
+.btn.sm{min-height:42px; width:auto; font-size:14px; border-radius:12px}
+
+/* Фичи-список */
+.feat{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px}
+.feat li{display:flex; gap:10px; align-items:flex-start; font-size:14px; line-height:1.45}
+.feat svg{flex:0 0 auto; margin-top:1px}
+
+/* Сетка услуг (хаб) */
+.grid2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+.tile{display:flex; flex-direction:column; gap:8px; padding:14px; border:1px solid var(--line);
+  border-radius:18px; background:var(--white); color:var(--ink); min-height:118px}
+.tile:hover{box-shadow:0 10px 26px rgba(11,79,67,.12); color:var(--ink)}
+.tile .ti{width:40px; height:40px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+  background:#E4F2EA; color:var(--teal)}
+.tile .tt{font-weight:800; font-size:15px; line-height:1.2}
+.tile .td{font-size:12px; color:var(--muted); line-height:1.4}
+.tile.soon{opacity:.75}
+.tile.soon .ti{background:var(--field); color:var(--muted)}
+
+/* Нижнее меню */
+.bottomnav{flex:0 0 auto; height:64px; border-top:1px solid var(--line); background:var(--white);
+  display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); position:sticky; bottom:0}
+.bottomnav a{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+  color:var(--muted); font-size:11px; font-weight:700}
+.bottomnav a.on{color:var(--teal); font-weight:800}
+.bottomnav a.help{color:#9E3F14}

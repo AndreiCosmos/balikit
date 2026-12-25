@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BaliKit — аренда транспорта (макет)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="appbar">
+    <a class="ab-back" href="services.html" aria-label="К услугам">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>
+    </a>
+    <span class="ab-title">Аренда транспорта</span>
+    <div class="ab-right"><button class="ab-chip">RU · USD</button></div>
+  </header>
+
+  <div class="main hs">
+
+    <div class="shero">
+      <h1>Скутеры и авто с доставкой</h1>
+      <p>Доставим байк или машину к отелю, шлемы и страховка — в комплекте. Требования к правам видно до оплаты.</p>
+    </div>
+
+    <div class="chiprow hs" role="group" aria-label="Тип транспорта">
+      <button class="chip on">Скутеры</button>
+      <button class="chip">Авто</button>
+      <button class="chip">С водителем</button>
+      <button class="chip">Велосипеды</button>
+    </div>
+
+    <div class="note warn">Для скутера и авто нужны действующие права нужной категории и международное водительское удостоверение (IDP). Цены — примеры для макета.</div>
+
+    <div class="stack">
+      <div class="card">
+        <div class="photo">Фото: Honda Scoopy</div>
+        <div class="pad stack" style="gap:8px">
+          <div class="rowb"><span class="title">Honda Scoopy 110</span><div style="text-align:right"><div class="price">$5 <small>в сутки</small></div></div></div>
+          <span class="sub">Лёгкий автомат для города и пляжей. Популярный выбор новичков.</span>
+          <ul class="feat">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E7A4D" stroke-width="2.6"><path d="M5 12l5 5 9-10"/></svg>2 шлема и дождевик включены</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E7A4D" stroke-width="2.6"><path d="M5 12l5 5 9-10"/></svg>Доставка к отелю бесплатно от 3 суток</li>
+          </ul>
+          <a class="btn primary" href="checkout.html">Арендовать</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="photo alt">Фото: Honda PCX 160</div>
+        <div class="pad stack" style="gap:8px">
+          <div class="rowb"><span class="title">Honda PCX 160</span><div style="text-align:right"><div class="price">$8 <small>в сутки</small></div></div></div>
+          <span class="sub">Мощнее и устойчивее — для поездок между районами.</span>
+          <ul class="feat">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E7A4D" stroke-width="2.6"><path d="M5 12l5 5 9-10"/></svg>Телефон-холдер и USB</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E7A4D" stroke-width="2.6"><path d="M5 12l5 5 9-10"/></svg>Багажник для сёрфборда</li>
+          </ul>
+          <a class="btn primary" href="checkout.html">Арендовать</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="photo">Фото: Toyota Avanza</div>
+        <div class="pad stack" style="gap:8px">
+          <div class="rowb"><span class="title">Toyota Avanza · авто</span><div style="text-align:right"><div class="price">$22 <small>в сутки</small></div></div></div>
+          <span class="sub">7 мест, кондиционер. Можно с водителем — спросите на оформлении.</span>
+          <ul class="feat">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E7A4D" stroke-width="2.6"><path d="M5 12l5 5 9-10"/></svg>Полный бак при выдаче</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E7A4D" stroke-width="2.6"><path d="M5 12l5 5 9-10"/></svg>Вариант «с водителем» — от $40/день</li>
+          </ul>
+          <a class="btn ghost" href="checkout.html">Арендовать</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card pad stack" style="gap:8px">
+      <span class="title">Что нужно знать</span>
+      <ul class="feat">
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9E3F14" stroke-width="2.4"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 16v.5"/></svg>Без прав кататься нельзя — полиция штрафует, страховка не действует.</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B4F43" stroke-width="2.4"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg>Советуем добавить <a href="insurance.html">страховку на байк</a>.</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B4F43" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Шлем обязателен и для водителя, и для пассажира.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <nav class="bottomnav" aria-label="Нижнее меню">
+    <a href="index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Главная</a>
+    <a href="catalog.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.2 5.3-5.3 2.2 2.2-5.3z"/></svg>Экскурсии</a>
+    <a class="on" href="services.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg>Услуги</a>
+    <a href="account.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Поездка</a>
+    <a class="help" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Помощь</a>
+  </nav>
+
+</div>
+</body>
+</html>

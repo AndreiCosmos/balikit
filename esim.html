@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BaliKit — eSIM и связь (макет)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="appbar">
+    <a class="ab-back" href="services.html" aria-label="К услугам">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>
+    </a>
+    <span class="ab-title">eSIM и связь</span>
+    <div class="ab-right"><button class="ab-chip">RU · USD</button></div>
+  </header>
+
+  <div class="main hs">
+
+    <div class="shero">
+      <svg class="ico" width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.2" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M9 7h6M10 11h4M9 15h6"/></svg>
+      <h1>Интернет сразу по прилёте</h1>
+      <p>Купите eSIM заранее — активируется по QR за минуту. Без поиска салонов и местной симки.</p>
+    </div>
+
+    <div class="note">Пакеты, объёмы и цены — примеры для макета. Проверьте, что телефон поддерживает eSIM.</div>
+
+    <div class="stack">
+      <div class="card pad stack" style="gap:8px">
+        <div class="rowb"><span class="title">Лёгкий · 10 ГБ</span><div style="text-align:right"><div class="price">$6</div></div></div>
+        <span class="sub">На 15 дней. Карты, мессенджеры, соцсети.</span>
+        <a class="btn ghost" href="checkout.html">Выбрать 10 ГБ</a>
+      </div>
+      <div class="card pad stack" style="gap:8px;border-color:#0B4F43;border-width:2px">
+        <div class="rowb"><span class="title">Оптимальный · 25 ГБ <span class="badge gold">хит</span></span><div style="text-align:right"><div class="price">$11</div></div></div>
+        <span class="sub">На 30 дней. Хватает на видеозвонки и работу.</span>
+        <a class="btn primary" href="checkout.html">Выбрать 25 ГБ</a>
+      </div>
+      <div class="card pad stack" style="gap:8px">
+        <div class="rowb"><span class="title">Безлимит*</span><div style="text-align:right"><div class="price">$19</div></div></div>
+        <span class="sub">На 30 дней. *После 50 ГБ скорость снижается.</span>
+        <a class="btn ghost" href="checkout.html">Выбрать безлимит</a>
+      </div>
+    </div>
+
+    <div class="card pad stack" style="gap:10px">
+      <span class="title">Как подключить</span>
+      <ul class="feat">
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B4F43" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><text x="12" y="16" font-size="11" fill="#0B4F43" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" stroke="none">1</text></svg>Оплатите пакет — придёт QR-код в раздел «Поездка».</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B4F43" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><text x="12" y="16" font-size="11" fill="#0B4F43" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" stroke="none">2</text></svg>В настройках телефона добавьте eSIM по QR.</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B4F43" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><text x="12" y="16" font-size="11" fill="#0B4F43" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" stroke="none">3</text></svg>Включите eSIM по прилёте — интернет заработает сам.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <nav class="bottomnav" aria-label="Нижнее меню">
+    <a href="index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Главная</a>
+    <a href="catalog.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.2 5.3-5.3 2.2 2.2-5.3z"/></svg>Экскурсии</a>
+    <a class="on" href="services.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg>Услуги</a>
+    <a href="account.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Поездка</a>
+    <a class="help" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Помощь</a>
+  </nav>
+
+</div>
+</body>
+</html>
