@@ -116,3 +116,37 @@ button{font-family:inherit; cursor:pointer}
   color:var(--muted); font-size:11px; font-weight:700}
 .bottomnav a.on{color:var(--teal); font-weight:800}
 .bottomnav a.help{color:#9E3F14}
+
+/* ===== Второй заход: доп. компоненты ===== */
+
+/* Хлебные крошки */
+.crumbs{flex:0 0 auto; display:flex; flex-wrap:wrap; align-items:center; gap:6px;
+  padding:8px 16px; font-size:12px; color:var(--muted); background:var(--white); border-bottom:1px solid var(--line)}
+.crumbs a{color:var(--muted); font-weight:700}
+.crumbs a:hover{color:var(--teal)}
+.crumbs .sep{opacity:.6}
+.crumbs .cur{color:var(--ink); font-weight:800}
+
+/* Сетка преимуществ 2×2 */
+.adv{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+.adv .a{padding:12px; border:1px solid var(--line); border-radius:14px; background:var(--white)}
+.adv .a b{display:block; font-size:13px; margin-bottom:3px}
+.adv .a span{font-size:12px; color:var(--muted); line-height:1.4}
+
+/* Бейдж «открыто сейчас» */
+.badge.live{background:#E4F2EA; color:var(--green)}
+.badge.live .dot{width:7px; height:7px; border-radius:99px; background:var(--green); display:inline-block}
+
+/* Калькулятор обмена */
+.calc{border:1px solid var(--line); border-radius:18px; background:var(--white); padding:14px 16px; display:flex; flex-direction:column; gap:10px}
+.calc .cr{display:flex; gap:10px; align-items:center}
+.calc input{flex:1; min-width:0; height:48px; border:1px solid var(--line2); border-radius:12px; padding:0 12px; font:inherit; font-size:16px; font-weight:700; color:var(--ink); background:var(--field); outline:none}
+.calc select{height:48px; border:1px solid var(--line2); border-radius:12px; padding:0 10px; font:inherit; font-size:15px; font-weight:700; color:var(--ink); background:var(--white)}
+.calc .out{font-size:22px; font-weight:800}
+
+/* Заголовок секции внутри страницы */
+.sechead{margin:6px 0 2px; font-size:18px; font-weight:800; letter-spacing:-.01em}
+
+/* Ряд тегов питания/уровня */
+.tags{display:flex; flex-wrap:wrap; gap:6px}
+.tag{font-size:12px; font-weight:700; color:var(--ink2); background:var(--field); border-radius:99px; padding:4px 10px}

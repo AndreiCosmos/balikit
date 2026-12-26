@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BaliKit — обмен денег (макет)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="appbar">
+    <a class="ab-back" href="services.html" aria-label="К услугам">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>
+    </a>
+    <span class="ab-title">Обмен денег</span>
+    <div class="ab-right"><button class="ab-chip">RU · USD</button></div>
+  </header>
+  <nav class="crumbs" aria-label="Хлебные крошки">
+    <a href="index.html">Главная</a><span class="sep">›</span><a href="services.html">Услуги</a><span class="sep">›</span><span class="cur">Обмен денег</span>
+  </nav>
+
+  <div class="main hs">
+
+    <div class="shero">
+      <h1>Обмен денег и оплата на Бали</h1>
+      <p>Где менять, как не попасть на обман и чем платить: карты, QRIS и наличные. Проверенные обменники на карте.</p>
+    </div>
+
+    <div class="note warn">Макет. Курс и список обменников — пример; реальные данные помечены <b>[проверить источник]</b>. На самом сайте оплата всегда онлайн, наличные тут не принимаем.</div>
+
+    <h2 class="sechead">Калькулятор обмена <span class="muted" style="font-weight:600;font-size:12px">(курс — пример)</span></h2>
+    <div class="calc">
+      <div class="cr">
+        <input id="amt" type="number" inputmode="decimal" value="100" min="0" aria-label="Сумма">
+        <select id="cur" aria-label="Валюта">
+          <option value="16000">USD</option>
+          <option value="17500">EUR</option>
+          <option value="10500">AUD</option>
+          <option value="200">RUB</option>
+        </select>
+      </div>
+      <div class="rowb">
+        <span class="meta">ПОЛУЧИТЕ ПРИМЕРНО</span>
+        <span class="out" id="out">Rp 1 600 000</span>
+      </div>
+      <span class="sub">Это ориентир, чтобы сравнить с табло в обменнике. Реальный курс меняется ежедневно. [проверить]</span>
+    </div>
+
+    <div class="adv">
+      <div class="a"><b>Только официальные обменники</b><span>На карте — пункты с лицензией. [проверить источник]</span></div>
+      <div class="a"><b>Курс на сегодня</b><span>Ориентир, чтобы сравнить с курсом в обменнике.</span></div>
+      <div class="a"><b>Памятка против обмана</b><span>Как пересчитывать деньги и на что смотреть.</span></div>
+      <div class="a"><b>Без наличных на сайте</b><span>Все заказы здесь оплачиваются онлайн одной оплатой.</span></div>
+    </div>
+
+    <h2 class="sechead">Проверенные обменники</h2>
+    <div class="stack">
+      <div class="card pad stack" style="gap:8px">
+        <div class="rowb"><span class="title">Central Kuta Money Exchange · Чангу</span><span class="badge live"><span class="dot"></span>открыто</span></div>
+        <span class="sub">Лицензия проверена · Часы 09:00–21:00 · Валюты: USD, EUR, AUD, RUB. [проверить]</span>
+        <div class="rowb"><span class="meta">Курс USD: ~15 900 на 14:00 [проверить]</span><a class="btn ghost sm" href="#map">Показать на карте</a></div>
+      </div>
+      <div class="card pad stack" style="gap:8px">
+        <div class="rowb"><span class="title">BMC Money Changer · Семиньяк</span><span class="badge live"><span class="dot"></span>открыто</span></div>
+        <span class="sub">Лицензия проверена · Часы 08:00–22:00 · Валюты: USD, EUR, SGD. [проверить]</span>
+        <div class="rowb"><span class="meta">Курс EUR: ~17 300 на 14:00 [проверить]</span><a class="btn ghost sm" href="#map">Как добраться</a></div>
+      </div>
+    </div>
+
+    <h2 class="sechead">Частые вопросы</h2>
+    <div class="card pad stack" style="gap:8px">
+      <div><div style="font-weight:800;font-size:14px">Где выгоднее менять?</div><p class="sub">Обычно в лицензированных обменниках в туристических районах, а не в аэропорту. [проверить]</p></div>
+      <hr class="divider">
+      <div><div style="font-weight:800;font-size:14px">Можно ли платить картой?</div><p class="sub">Во многих кафе и магазинах — да; на рынках и в небольших местах чаще нужны наличные.</p></div>
+      <hr class="divider">
+      <div><div style="font-weight:800;font-size:14px">Что такое QRIS?</div><p class="sub">Индонезийская система оплаты по QR-коду. Работает ли она с вашей картой или кошельком — зависит от банка. [проверить]</p></div>
+    </div>
+
+    <h2 class="sechead">Связанные услуги</h2>
+    <div class="grid2">
+      <a class="tile" href="rental.html"><span class="ti"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l-2-6h3l-2-3h-3"/></svg></span><span class="tt">Аренда транспорта</span><span class="td">Залог и оплата</span></a>
+      <a class="tile" href="esim.html"><span class="ti"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M9 7h6M10 11h4M9 15h6"/></svg></span><span class="tt">eSIM и связь</span><span class="td">Оплата в пару тапов</span></a>
+      <a class="tile" href="emergency.html"><span class="ti"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 16v.5"/></svg></span><span class="tt">Экстренная помощь</span><span class="td">Если украли деньги</span></a>
+    </div>
+
+  </div>
+
+  <nav class="bottomnav" aria-label="Нижнее меню">
+    <a href="index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Главная</a>
+    <a href="catalog.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.2 5.3-5.3 2.2 2.2-5.3z"/></svg>Экскурсии</a>
+    <a class="on" href="services.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg>Услуги</a>
+    <a href="account.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Поездка</a>
+    <a class="help" href="emergency.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Помощь</a>
+  </nav>
+
+</div>
+<script>
+  (function(){
+    var amt=document.getElementById('amt'), cur=document.getElementById('cur'), out=document.getElementById('out');
+    function fmt(n){return n.toLocaleString('ru-RU').replace(/,/g,'\u00a0');}
+    function calc(){
+      var a=parseFloat(amt.value)||0, r=parseFloat(cur.value)||0;
+      out.textContent='Rp\u00a0'+fmt(Math.round(a*r));
+    }
+    amt.addEventListener('input',calc); cur.addEventListener('change',calc); calc();
+  })();
+</script>
+</body>
+</html>
