@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BaliKit — спа и массаж (макет)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="appbar">
+    <a class="ab-back" href="services.html" aria-label="К услугам">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>
+    </a>
+    <span class="ab-title">Спа и массаж</span>
+    <div class="ab-right"><button class="ab-chip">RU · USD</button></div>
+  </header>
+  <nav class="crumbs" aria-label="Хлебные крошки">
+    <a href="index.html">Главная</a><span class="sep">›</span><a href="services.html">Услуги</a><span class="sep">›</span><span class="cur">Спа и массаж</span>
+  </nav>
+
+  <div class="main hs">
+
+    <div class="shero">
+      <h1>Спа и балийский массаж</h1>
+      <p>Салоны с проверенными мастерами и массаж с выездом на виллу. Цена и длительность процедуры видны заранее.</p>
+    </div>
+
+    <div class="note">Макет: салоны, процедуры и цены — примеры. При беременности, травмах и хронических болезнях сначала посоветуйтесь с врачом.</div>
+
+    <div class="chiprow hs" role="group" aria-label="Где">
+      <button class="chip on">Все</button>
+      <button class="chip">В салоне</button>
+      <button class="chip">На вилле</button>
+      <button class="chip">Для пар</button>
+    </div>
+
+    <div class="adv">
+      <div class="a"><b>Выезд на виллу</b><span>Мастер приедет со столом и маслами в удобное время.</span></div>
+      <div class="a"><b>Понятное меню процедур</b><span>Длительность, техника и цена без сюрпризов.</span></div>
+      <div class="a"><b>Отзывы после визита</b><span>Оставляют только те, кто был на процедуре.</span></div>
+      <div class="a"><b>Пакеты для пар и групп</b><span>Удобно забронировать сразу на несколько человек.</span></div>
+    </div>
+
+    <h2 class="sechead">Процедуры</h2>
+    <div class="stack">
+      <div class="card pad stack" style="gap:8px">
+        <div class="rowb"><span class="title">Балийский массаж · Sari Spa · Убуд</span><div style="text-align:right"><div class="price">от $14</div></div></div>
+        <span class="sub">60 мин · В салоне / на вилле · Мастер: женщина/мужчина/любой.</span>
+        <div class="rowb"><a class="btn primary sm" href="checkout.html">Записаться</a><a class="btn ghost sm" href="#time">Выбрать время</a></div>
+      </div>
+      <div class="card pad stack" style="gap:8px">
+        <div class="rowb"><span class="title">Массаж на вилле для пары · Чангу</span><div style="text-align:right"><div class="price">от $45</div></div></div>
+        <span class="sub">90 мин · На вилле · Два мастера · Масла и стол привезут с собой.</span>
+        <div class="rowb"><a class="btn primary sm" href="checkout.html">Записаться</a><a class="btn ghost sm" href="#time">Выбрать время</a></div>
+      </div>
+      <div class="card pad stack" style="gap:8px">
+        <div class="rowb"><span class="title">Спа-день: скраб + массаж + ванна · Семиньяк</span><div style="text-align:right"><div class="price">от $35</div></div></div>
+        <span class="sub">150 мин · В салоне · Чай и фрукты включены.</span>
+        <div class="rowb"><a class="btn primary sm" href="checkout.html">Записаться</a><a class="btn ghost sm" href="#time">Выбрать время</a></div>
+      </div>
+    </div>
+
+    <h2 class="sechead">Частые вопросы</h2>
+    <div class="card pad stack" style="gap:8px">
+      <div><div style="font-weight:800;font-size:14px">Чем балийский массаж отличается от тайского?</div><p class="sub">Балийский мягче и с маслами, тайский интенсивнее и без масел. Техника описана в каждой карточке.</p></div>
+      <hr class="divider">
+      <div><div style="font-weight:800;font-size:14px">Можно ли выбрать мастера-женщину?</div><p class="sub">Да, это поле есть при бронировании.</p></div>
+      <hr class="divider">
+      <div><div style="font-weight:800;font-size:14px">Есть ли противопоказания?</div><p class="sub">При беременности, травмах или хронических болезнях сначала посоветуйтесь с врачом и предупредите мастера.</p></div>
+    </div>
+
+    <h2 class="sechead">Связанные услуги</h2>
+    <div class="grid2">
+      <a class="tile" href="restaurants.html"><span class="ti"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8a3 3 0 0 0 6 0V3M10 3v18"/><path d="M18 3c-1.5 0-2.5 2-2.5 5s1 4 2.5 4v9"/></svg></span><span class="tt">Рестораны</span><span class="td">Поужинать рядом</span></a>
+      <a class="tile" href="activities.html"><span class="ti"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14c2-1 3-1 5 0s3 1 5 0 3-1 5 0 3 1 3 0"/><path d="M4 9c4-4 12-4 16 0"/></svg></span><span class="tt">Активности</span><span class="td">Йога и сёрфинг</span></a>
+      <a class="tile" href="clinics.html"><span class="ti"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="14" rx="3"/><path d="M12 10v6M9 13h6"/></svg></span><span class="tt">Клиники</span><span class="td">Если нужен врач</span></a>
+    </div>
+
+  </div>
+
+  <nav class="bottomnav" aria-label="Нижнее меню">
+    <a href="index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Главная</a>
+    <a href="catalog.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.2 5.3-5.3 2.2 2.2-5.3z"/></svg>Экскурсии</a>
+    <a class="on" href="services.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg>Услуги</a>
+    <a href="account.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Поездка</a>
+    <a class="help" href="emergency.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Помощь</a>
+  </nav>
+
+</div>
+</body>
+</html>

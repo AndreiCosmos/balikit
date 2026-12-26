@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BaliKit — дайвинг и сёрфинг (макет)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="appbar">
+    <a class="ab-back" href="services.html" aria-label="К услугам">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>
+    </a>
+    <span class="ab-title">Дайвинг и сёрфинг</span>
+    <div class="ab-right"><button class="ab-chip">RU · USD</button></div>
+  </header>
+  <nav class="crumbs" aria-label="Хлебные крошки">
+    <a href="index.html">Главная</a><span class="sep">›</span><a href="services.html">Услуги</a><span class="sep">›</span><span class="cur">Дайвинг и сёрфинг</span>
+  </nav>
+
+  <div class="main hs">
+
+    <div class="shero">
+      <h1>Дайвинг и сёрфинг на Бали</h1>
+      <p>Уроки для новичков, сертификация, погружения с мантами и аренда досок. Инструкторы с проверенной квалификацией.</p>
+    </div>
+
+    <div class="note">Макет: активности, цены и расписание — примеры. Требования по здоровью и сезонность отмечены [проверить].</div>
+
+    <div class="chiprow hs" role="group" aria-label="Активность">
+      <button class="chip on">Все</button>
+      <button class="chip">Сёрфинг</button>
+      <button class="chip">Дайвинг</button>
+      <button class="chip">Йога</button>
+      <button class="chip">Рафтинг</button>
+    </div>
+
+    <div class="adv">
+      <div class="a"><b>Под ваш уровень</b><span>Фильтр от первого урока до опытных дайверов и сёрферов.</span></div>
+      <div class="a"><b>Сертификаты инструкторов</b><span>Квалификация указана в карточке.</span></div>
+      <div class="a"><b>Снаряжение включено</b><span>Видно, что входит в цену: доска, гидрокостюм, баллоны.</span></div>
+      <div class="a"><b>Трансфер к споту</b><span>Можно добавить в тот же заказ.</span></div>
+    </div>
+
+    <h2 class="sechead">Ближайшие слоты</h2>
+    <div class="stack">
+      <div class="card">
+        <div class="photo">Фото: урок сёрфинга, Чангу</div>
+        <div class="pad stack" style="gap:8px">
+          <div class="rowb"><span class="title">Урок сёрфинга для новичков · Чангу</span><div style="text-align:right"><div class="price">от $25 <small>за человека</small></div></div></div>
+          <div class="tags"><span class="tag">Уровень: новичок</span><span class="tag">2 ч</span><span class="tag">группа до 4</span><span class="tag">RU, EN</span></div>
+          <span class="meta">ВРЕМЯ НА 14 ЯНВ</span>
+          <div class="chiprow hs"><button class="chip on">06:30</button><button class="chip">09:00</button><button class="chip">15:30</button></div>
+          <div class="rowb"><a class="btn primary sm" href="checkout.html">Выбрать дату</a><a class="btn ghost sm" href="#bring">Что взять с собой</a></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="photo alt">Фото: дайвинг с мантами, Нуса-Пенида</div>
+        <div class="pad stack" style="gap:8px">
+          <div class="rowb"><span class="title">Погружение с мантами · Нуса-Пенида</span><div style="text-align:right"><div class="price">от $80 <small>за человека</small></div></div></div>
+          <div class="tags"><span class="tag">Уровень: средний</span><span class="tag">6 ч</span><span class="tag">группа до 6</span><span class="tag">EN</span></div>
+          <span class="meta">ВРЕМЯ НА 14 ЯНВ</span>
+          <div class="chiprow hs"><button class="chip on">07:00</button><button class="chip">10:00</button></div>
+          <div class="rowb"><a class="btn primary sm" href="checkout.html">Выбрать дату</a><a class="btn ghost sm" href="#bring">Что взять с собой</a></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="photo">Фото: йога на рассвете, Убуд</div>
+        <div class="pad stack" style="gap:8px">
+          <div class="rowb"><span class="title">Утренняя йога в джунглях · Убуд</span><div style="text-align:right"><div class="price">от $12 <small>за человека</small></div></div></div>
+          <div class="tags"><span class="tag">Уровень: любой</span><span class="tag">1,5 ч</span><span class="tag">RU, EN</span></div>
+          <span class="meta">ВРЕМЯ НА 14 ЯНВ</span>
+          <div class="chiprow hs"><button class="chip on">06:00</button><button class="chip">17:30</button></div>
+          <div class="rowb"><a class="btn primary sm" href="checkout.html">Выбрать дату</a><a class="btn ghost sm" href="#bring">Подробнее</a></div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="sechead">Частые вопросы</h2>
+    <div class="card pad stack" style="gap:8px">
+      <div><div style="font-weight:800;font-size:14px">Можно ли нырять без сертификата?</div><p class="sub">Да, есть ознакомительные погружения с инструктором. Ограничения по здоровью указаны в карточке.</p></div>
+      <hr class="divider">
+      <div><div style="font-weight:800;font-size:14px">Где учиться сёрфингу новичку?</div><p class="sub">Выбирайте споты с пометкой «для новичков» и урок с инструктором. Подборка — в путеводителе.</p></div>
+      <hr class="divider">
+      <div><div style="font-weight:800;font-size:14px">Когда лучший сезон?</div><p class="sub">Зависит от побережья и активности. Подробности в путеводителе. [проверить]</p></div>
+    </div>
+
+    <h2 class="sechead">Связанные услуги</h2>
+    <div class="grid2">
+      <a class="tile" href="catalog.html"><span class="ti"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.2 5.3-5.3 2.2 2.2-5.3z"/></svg></span><span class="tt">Экскурсии и туры</span><span class="td">Вулканы, храмы, снорклинг</span></a>
+      <a class="tile" href="transfer.html"><span class="ti"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 13l2-5a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 5v5h-3v-2H6v2H3z"/><circle cx="7.5" cy="15.5" r="1.3"/><circle cx="16.5" cy="15.5" r="1.3"/></svg></span><span class="tt">Трансфер</span><span class="td">Доедете до спота</span></a>
+      <a class="tile" href="insurance.html"><span class="ti"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="tt">Страхование</span><span class="td">Покрытие активностей</span></a>
+    </div>
+
+  </div>
+
+  <nav class="bottomnav" aria-label="Нижнее меню">
+    <a href="index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Главная</a>
+    <a href="catalog.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.2 5.3-5.3 2.2 2.2-5.3z"/></svg>Экскурсии</a>
+    <a class="on" href="services.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg>Услуги</a>
+    <a href="account.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Поездка</a>
+    <a class="help" href="emergency.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Помощь</a>
+  </nav>
+
+</div>
+</body>
+</html>

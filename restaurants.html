@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BaliKit — рестораны (макет)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="appbar">
+    <a class="ab-back" href="services.html" aria-label="К услугам">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>
+    </a>
+    <span class="ab-title">Рестораны</span>
+    <div class="ab-right"><button class="ab-chip">RU · USD</button></div>
+  </header>
+  <nav class="crumbs" aria-label="Хлебные крошки">
+    <a href="index.html">Главная</a><span class="sep">›</span><a href="services.html">Услуги</a><span class="sep">›</span><span class="cur">Рестораны</span>
+  </nav>
+
+  <div class="main hs">
+
+    <div class="shero">
+      <h1>Рестораны и кафе на Бали</h1>
+      <p>Где поесть по районам: варунги, кафе для завтраков, рестораны на закат. Бронь столика и кулинарные классы в один клик.</p>
+    </div>
+
+    <div class="note">Макет: места, часы и средний чек — примеры. На реальном сайте бронь идёт напрямую у ресторана, где он это поддерживает.</div>
+
+    <div class="chiprow hs" role="group" aria-label="Район">
+      <button class="chip on">Все районы</button>
+      <button class="chip">Чангу</button>
+      <button class="chip">Семиньяк</button>
+      <button class="chip">Убуд</button>
+      <button class="chip">Улувату</button>
+    </div>
+    <div class="chiprow hs" role="group" aria-label="Питание">
+      <button class="chip">Вегетарианское</button>
+      <button class="chip">Веганское</button>
+      <button class="chip">Халяль</button>
+      <button class="chip">Без глютена</button>
+    </div>
+
+    <div class="adv">
+      <div class="a"><b>Подборки по районам</b><span>Не нужно листать десятки отзывов — всё рядом с вашей виллой.</span></div>
+      <div class="a"><b>Фильтры по питанию</b><span>Вегетарианское, веганское, халяль, без глютена.</span></div>
+      <div class="a"><b>Средний чек сразу</b><span>Понятно, сколько стоит ужин на двоих.</span></div>
+      <div class="a"><b>Бронь столика</b><span>Где ресторан это позволяет — бронируете прямо на сайте.</span></div>
+    </div>
+
+    <h2 class="sechead">Популярные места</h2>
+    <div class="stack">
+      <div class="card">
+        <div class="photo">Фото: кафе для завтраков, Чангу</div>
+        <div class="pad stack" style="gap:8px">
+          <div class="rowb"><span class="title">The Morning Bowl · кафе · Чангу</span><span class="badge live"><span class="dot"></span>открыто</span></div>
+          <span class="sub">Часы 07:00–16:00 · Средний чек на двоих ~$18 · Вегетарианское: да.</span>
+          <div class="rowb"><a class="btn primary sm" href="checkout.html">Забронировать столик</a><a class="btn ghost sm" href="#map">На карте</a></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="photo alt">Фото: варунг, Убуд</div>
+        <div class="pad stack" style="gap:8px">
+          <div class="rowb"><span class="title">Warung Hijau · индонезийская · Убуд</span><span class="badge live"><span class="dot"></span>открыто</span></div>
+          <span class="sub">Часы 10:00–22:00 · Средний чек на двоих ~$10 · Веган-опции: да.</span>
+          <div class="rowb"><a class="btn primary sm" href="checkout.html">Забронировать столик</a><a class="btn ghost sm" href="#map">На карте</a></div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="sechead">Рестораны на закат 🌅</h2>
+    <div class="stack">
+      <div class="card">
+        <div class="photo">Фото: закат над океаном, Улувату</div>
+        <div class="pad stack" style="gap:8px">
+          <div class="rowb"><span class="title">Cliff Sunset Grill · морепродукты · Улувату</span><div style="text-align:right"><div class="price">~$40 <small>на двоих</small></div></div></div>
+          <span class="sub">Лучшие столики у обрыва к закату — бронируйте заранее.</span>
+          <div class="rowb"><a class="btn accent sm" href="checkout.html">Столик к закату</a><a class="btn ghost sm" href="#map">На карте</a></div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="sechead">Частые вопросы</h2>
+    <div class="card pad stack" style="gap:8px">
+      <div><div style="font-weight:800;font-size:14px">Безопасно ли есть в варунгах?</div><p class="sub">Выбирайте места с хорошими отзывами и пейте только бутилированную воду.</p></div>
+      <hr class="divider">
+      <div><div style="font-weight:800;font-size:14px">Нужно ли оставлять чаевые?</div><p class="sub">Во многих ресторанах сервисный сбор уже в счёте. Если его нет — чаевые на ваше усмотрение. [проверить]</p></div>
+      <hr class="divider">
+      <div><div style="font-weight:800;font-size:14px">Можно ли заказать доставку на виллу?</div><p class="sub">Да, через местные приложения доставки. Подсказки по ним — в разделе о связи.</p></div>
+    </div>
+
+    <h2 class="sechead">Связанные услуги</h2>
+    <div class="grid2">
+      <a class="tile" href="activities.html"><span class="ti"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14c2-1 3-1 5 0s3 1 5 0 3-1 5 0 3 1 3 0"/><path d="M4 9c4-4 12-4 16 0"/></svg></span><span class="tt">Дайвинг и сёрфинг</span><span class="td">Чем заняться рядом</span></a>
+      <a class="tile" href="spa.html"><span class="ti"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c5-3 8-7 8-11a4 4 0 0 0-8-1 4 4 0 0 0-8 1c0 4 3 8 8 11z"/></svg></span><span class="tt">Спа и массаж</span><span class="td">Расслабиться после</span></a>
+      <a class="tile" href="catalog.html"><span class="ti"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.2 5.3-5.3 2.2 2.2-5.3z"/></svg></span><span class="tt">Экскурсии</span><span class="td">Куда съездить</span></a>
+    </div>
+
+  </div>
+
+  <nav class="bottomnav" aria-label="Нижнее меню">
+    <a href="index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Главная</a>
+    <a href="catalog.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.2 5.3-5.3 2.2 2.2-5.3z"/></svg>Экскурсии</a>
+    <a class="on" href="services.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg>Услуги</a>
+    <a href="account.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Поездка</a>
+    <a class="help" href="emergency.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Помощь</a>
+  </nav>
+
+</div>
+</body>
+</html>

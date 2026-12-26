@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BaliKit — клиники и врачи (макет)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="appbar">
+    <a class="ab-back" href="services.html" aria-label="К услугам">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>
+    </a>
+    <span class="ab-title">Клиники</span>
+    <div class="ab-right"><button class="ab-chip">RU · USD</button></div>
+  </header>
+  <nav class="crumbs" aria-label="Хлебные крошки">
+    <a href="index.html">Главная</a><span class="sep">›</span><a href="services.html">Услуги</a><span class="sep">›</span><span class="cur">Клиники</span>
+  </nav>
+
+  <div class="main hs">
+
+    <div class="shero">
+      <h1>Клиники и врачи на Бали</h1>
+      <p>Международные клиники, врачи с выездом на виллу и стоматология. Видно, на каких языках говорит персонал и работает ли клиника со страховыми.</p>
+    </div>
+
+    <div class="note warn">Макет: клиники, часы и цены — примеры, языки и контакты помечены <b>[проверить]</b>. В опасной для жизни ситуации сразу звоните в скорую — см. <a href="emergency.html">экстренную помощь</a>.</div>
+
+    <div class="chiprow hs" role="group" aria-label="Фильтр">
+      <button class="chip on">Открыто сейчас</button>
+      <button class="chip">Говорят по-русски</button>
+      <button class="chip">Выезд на виллу</button>
+      <button class="chip">Стоматология</button>
+    </div>
+
+    <div class="adv">
+      <div class="a"><b>Английский и русский</b><span>Язык персонала указан в карточке. [проверить по каждой]</span></div>
+      <div class="a"><b>Врач на виллу</b><span>Для простых случаев никуда ехать не нужно.</span></div>
+      <div class="a"><b>Работа со страховыми</b><span>Видно, принимает ли клиника вашу страховку напрямую.</span></div>
+      <div class="a"><b>Открыто сейчас</b><span>Фильтр по круглосуточным клиникам рядом.</span></div>
+    </div>
+
+    <h2 class="sechead">Клиники рядом</h2>
+    <div class="stack">
+      <div class="card pad stack" style="gap:8px">
+        <div class="rowb"><span class="title">BIMC-type Hospital · Кута</span><span class="badge live"><span class="dot"></span>24/7</span></div>
+        <span class="sub">Языки: EN, ID, RU [проверить] · Страховые: ряд международных [проверить] · Выезд: да.</span>
+        <div class="rowb"><span class="meta">Консультация от $40 [проверить]</span></div>
+        <div class="rowb"><a class="btn primary sm" href="#call">Позвонить</a><a class="btn ghost sm" href="#map">Как добраться</a></div>
+      </div>
+      <div class="card pad stack" style="gap:8px">
+        <div class="rowb"><span class="title">Ubud Care Clinic · Убуд</span><span class="badge">08:00–20:00</span></div>
+        <span class="sub">Языки: EN, ID [проверить] · Выезд на виллу: да · Детский приём: да.</span>
+        <div class="rowb"><span class="meta">Консультация от $30 [проверить]</span></div>
+        <div class="rowb"><a class="btn primary sm" href="#call">Позвонить</a><a class="btn ghost sm" href="#house">Вызвать врача на виллу</a></div>
+      </div>
+      <div class="card pad stack" style="gap:8px">
+        <div class="rowb"><span class="title">Canggu Dental · стоматология · Чангу</span><span class="badge live"><span class="dot"></span>открыто</span></div>
+        <span class="sub">Языки: EN [проверить] · Неотложная помощь при боли · Запись онлайн.</span>
+        <div class="rowb"><span class="meta">Осмотр от $25 [проверить]</span></div>
+        <div class="rowb"><a class="btn primary sm" href="#call">Позвонить</a><a class="btn ghost sm" href="#map">Как добраться</a></div>
+      </div>
+    </div>
+
+    <h2 class="sechead">Аптеки</h2>
+    <div class="card pad stack" style="gap:8px">
+      <div class="rowb"><span class="title">Аптека 24 часа · Семиньяк</span><span class="badge live"><span class="dot"></span>24/7</span></div>
+      <span class="sub">Часть лекарств — по рецепту. Что продаётся свободно — уточняйте у фармацевта. [проверить]</span>
+      <div class="rowb"><a class="btn ghost sm" href="#map">Показать на карте</a></div>
+    </div>
+
+    <h2 class="sechead">Частые вопросы</h2>
+    <div class="card pad stack" style="gap:8px">
+      <div><div style="font-weight:800;font-size:14px">Что делать в первую очередь при болезни?</div><p class="sub">Если есть страховка — позвоните в страховую до визита. В опасной ситуации сразу вызывайте скорую.</p></div>
+      <hr class="divider">
+      <div><div style="font-weight:800;font-size:14px">Сколько стоит приём?</div><p class="sub">Цены разные. Ориентир по консультации указан в карточке клиники. [проверить]</p></div>
+      <hr class="divider">
+      <div><div style="font-weight:800;font-size:14px">Можно ли купить лекарства без рецепта?</div><p class="sub">Часть лекарств продаётся свободно, часть — только по рецепту. Уточняйте у врача или в аптеке. [проверить]</p></div>
+    </div>
+
+    <h2 class="sechead">Связанные услуги</h2>
+    <div class="grid2">
+      <a class="tile" href="insurance.html"><span class="ti"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="tt">Страхование</span><span class="td">Оплата лечения</span></a>
+      <a class="tile" href="emergency.html"><span class="ti"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 16v.5"/></svg></span><span class="tt">Экстренная помощь</span><span class="td">Номера служб</span></a>
+      <a class="tile" href="esim.html"><span class="ti"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M9 7h6M10 11h4M9 15h6"/></svg></span><span class="tt">eSIM и связь</span><span class="td">Чтобы быть на связи</span></a>
+    </div>
+
+  </div>
+
+  <nav class="bottomnav" aria-label="Нижнее меню">
+    <a href="index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Главная</a>
+    <a href="catalog.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.2 5.3-5.3 2.2 2.2-5.3z"/></svg>Экскурсии</a>
+    <a class="on" href="services.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg>Услуги</a>
+    <a href="account.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Поездка</a>
+    <a class="help" href="emergency.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Помощь</a>
+  </nav>
+
+</div>
+</body>
+</html>
