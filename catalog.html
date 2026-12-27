@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Balihey — каталог экскурсий (макет)</title>
-<style>body{margin:0;background:#EEF3EF;display:flex;justify-content:center;align-items:flex-start}</style>
+<style>body{margin:0;background:#EEF3EF;display:flex;justify-content:center;align-items:flex-start}@media(min-width:860px){.screen{width:min(1040px,calc(100vw - 40px))!important;height:auto!important;min-height:100vh!important;overflow:visible!important;margin:0 auto!important}.tourgrid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))!important;gap:16px!important}}</style>
 </head>
 <body>
 <x-dc>
@@ -17,7 +17,7 @@ button{font-family:inherit;cursor:pointer}
 .hs{scrollbar-width:none}.hs::-webkit-scrollbar{display:none}
 </style>
 </helmet>
-<div style="width: min(390px, 100vw); height: min(844px, 100dvh); position: relative; overflow: hidden; background: #FFFFFF; display: flex; flex-direction: column">
+<div class="screen" style="width: min(390px, 100vw); height: min(844px, 100dvh); position: relative; overflow: hidden; background: #FFFFFF; display: flex; flex-direction: column">
 
 <!-- Шапка -->
 <header style="flex: 0 0 auto; padding: 10px 12px 8px; border-bottom: 1px solid #E3EAE6; background: #FFFFFF; display: flex; flex-direction: column; gap: 10px">
@@ -73,7 +73,7 @@ button{font-family:inherit;cursor:pointer}
 </sc-if>
 
 <sc-if value="{{isList}}" hint-placeholder-val="{{ true }}">
-<div style="display: flex; flex-direction: column; gap: 16px">
+<div class="tourgrid" style="display: flex; flex-direction: column; gap: 16px">
 
 <a href="tour.html" style="display: flex; flex-direction: column; border-radius: 20px; border: 1px solid #E3EAE6; overflow: hidden; color: #13201C">
 <div style="position: relative">

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Balihey — карточка экскурсии (макет)</title>
-<style>body{margin:0;background:#EEF3EF;display:flex;justify-content:center;align-items:flex-start}</style>
+<style>body{margin:0;background:#EEF3EF;display:flex;justify-content:center;align-items:flex-start}@media(min-width:860px){.screen{width:min(1040px,calc(100vw - 40px))!important;height:auto!important;min-height:100vh!important;overflow:visible!important;margin:0 auto!important}.tourgrid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))!important;gap:16px!important}}</style>
 </head>
 <body>
 <x-dc>
@@ -17,7 +17,7 @@ button{font-family:inherit;cursor:pointer}
 .hs{scrollbar-width:none}.hs::-webkit-scrollbar{display:none}
 </style>
 </helmet>
-<div style="width: min(390px, 100vw); height: min(844px, 100dvh); position: relative; overflow: hidden; background: #FFFFFF; display: flex; flex-direction: column">
+<div class="screen" style="width: min(390px, 100vw); height: min(844px, 100dvh); position: relative; overflow: hidden; background: #FFFFFF; display: flex; flex-direction: column">
 
 <header style="flex: 0 0 auto; height: 60px; display: flex; align-items: center; gap: 4px; padding: 0 8px; border-bottom: 1px solid #E3EAE6">
 <a href="catalog.html" aria-label="Назад к каталогу" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #13201C"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>

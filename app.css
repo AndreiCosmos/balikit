@@ -151,3 +151,35 @@ img.photo{display:block; object-fit:cover}
 /* Ряд тегов питания/уровня */
 .tags{display:flex; flex-wrap:wrap; gap:6px}
 .tag{font-size:12px; font-weight:700; color:var(--ink2); background:var(--field); border-radius:99px; padding:4px 10px}
+
+/* ===== Десктоп: полноценная широкая вёрстка (а не телефон-карточка) ===== */
+@media (min-width:860px){
+  body{background:var(--white); padding:0; align-items:stretch; justify-content:center}
+  .app{
+    width:min(1080px,100%); height:auto; min-height:100vh;
+    border:0; border-radius:0; box-shadow:none; overflow:visible;
+  }
+  /* порядок: шапка -> горизонтальное меню -> крошки -> контент */
+  .appbar{order:1; padding:16px 44px; gap:12px}
+  .appbar .ab-title{font-size:22px}
+  .appbar .ab-chip{height:40px}
+  .bottomnav{
+    order:2; position:static; height:auto; border-top:0; border-bottom:1px solid var(--line);
+    display:flex; flex-wrap:wrap; justify-content:flex-start; gap:4px 22px; padding:2px 44px 10px;
+  }
+  .bottomnav a{flex-direction:row; gap:8px; font-size:14px; padding:10px 4px}
+  .bottomnav a svg{width:18px; height:18px}
+  .crumbs{order:3; padding:14px 44px}
+  .main{order:4; overflow:visible; padding:30px 44px 60px; gap:22px}
+  .shero{padding:36px 40px}
+  .shero h1{font-size:34px; margin-bottom:10px}
+  .shero p{font-size:16px; max-width:64ch}
+  .shero .ico{opacity:.35}
+  .sechead{font-size:22px; margin-top:12px}
+  .grid2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .adv{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tile{min-height:132px}
+  .btn{width:auto; min-width:200px}
+  /* длинные текстовые карточки держим читаемой ширины */
+  .note, .card.pad, .calc{max-width:760px}
+}
