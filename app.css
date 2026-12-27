@@ -62,6 +62,7 @@ button{font-family:inherit; cursor:pointer}
 .photo{width:100%; aspect-ratio:16/9; background:#D7E4DF; display:flex; align-items:center; justify-content:center;
   color:var(--ink2); font-size:14px; font-weight:600}
 .photo.alt{background:#CFE0DA}
+img.photo{display:block; object-fit:cover}
 
 /* Типографика и мелочи */
 .h2{margin:4px 0 0; font-size:19px; font-weight:800; letter-spacing:-.01em}
